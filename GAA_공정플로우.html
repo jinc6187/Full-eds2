@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- ═════════════════════════════════════════════════════════════
+     불량 명칭: 아래 <script> 안의 DEFECT_NAMES 부분만 고치면 됨.
+     고친 defect_names.js가 있으면 그 파일 내용 전체를 이 <script>와 </script> 사이에 그대로 붙여 넣기.
+     ═════════════════════════════════════════════════════════════ -->
+<script>
+/* ▼▼▼ 불량 명칭 시작 ▼▼▼ */
+/* =====================================================================
+   불량 명칭 파일 — 이 파일에서 따옴표 안 "명칭"만 바꾸면 화면 이름이 바뀜.
+   - 왼쪽 코드(STI1, CT1 …)는 그대로 두고, 오른쪽 따옴표 안만 팀 명칭으로 고칠 것.
+   - 따옴표 안을 비우면('') 그 불량은 화면 목록에서 숨김. 예: SD2: '',
+   - 줄을 통째로 지우면 기본 이름으로 나옴.
+   - 줄 끝 주석(// 뒤)은 어떤 불량인지 설명. 화면에는 안 나옴.
+   - 저장은 UTF-8. 저장 후 브라우저에서 F5.
+   - 팀 명칭을 넣은 이 파일은 회사 PC 밖으로 내보내지 말 것.
+   ===================================================================== */
+window.DEFECT_NAMES = {
+
+  // ── NS (스텝 8~) ──
+  STI1:   'STI void',   // 스텝 8 "STI 채우기" · 미충진 · 좁은 틈 미충진으로 산화막 안 빈 공간. 위 막이 새어 들면 누설.
+
+  // ── PC (스텝 13~) ──
+  PC1:    '폴리 바닥 잔류',   // 스텝 13 "게이트 모양으로 자르기" · 미제거 · 게이트 바닥 모서리 폴리 덜 깎임. 이후 메탈 게이트 형상 틀어짐, epi 막힘.
+
+  // ── SD (스텝 15~) ──
+  SD1:    'S/D 덜 파임 — 바닥',   // 스텝 15 "S/D 자리 파내기 (NS recess)" · 미제거 · S/D 자리 바닥에 적층부 잔류. epi 이상 성장, SiGe 잔류 누설.
+  SD2:    'S/D 덜 파임 — spacer 옆',   // 스텝 15 "S/D 자리 파내기 (NS recess)" · 미제거 · spacer 바로 옆에 적층부가 기둥처럼 남음.
+  SD3:    'S/D 덜 파임 — active 가장자리',   // 스텝 15 "S/D 자리 파내기 (NS recess)" · 미제거 · active 가장자리(Y 끝)를 따라 적층부가 남음.
+  SD4:    'S/D 덜 파임 — 위쪽만 남음',   // 스텝 15 "S/D 자리 파내기 (NS recess)" · 미제거 · 아래는 파였는데 위쪽 층이 남음.
+  SD12:   'indent 부족',   // 스텝 16 "SiGe만 옆으로 살짝 파기 (indent)" · 미제거 · SiGe가 덜 파여 L1D가 들어갈 자리가 좁음 → L1D 얇아짐 → 이후 식각 침투·PC–eSiGe short.
+  SD13:   'L1D 얇음 (막기 층 부족)',   // 스텝 17 "S/D epi 키우기 (다층)" · 미충진 · 홈 끝에 고농도 L2가 sheet 쪽까지 닿음. SiGe 빼는 식각에 그대로 깎일 위험.
+  SD6:    'epi merge (N–P 붙음)',   // 스텝 17 "S/D epi 키우기 (다층)" · 접촉·정렬 · 이웃 active epi가 커져 붙음. 대표적 S/D short.
+  SD7:    'P epi 과성장',   // 스텝 17 "S/D epi 키우기 (다층)" · 접촉·정렬 · P epi가 위·옆으로 부풀어 오름. 게이트·CA와 short, merge 유발.
+  SD8:    'N epi 과성장',   // 스텝 17 "S/D epi 키우기 (다층)" · 접촉·정렬 · N epi 과성장. 증상은 P와 같음.
+  SD9:    'epi 내부 void',   // 스텝 17 "S/D epi 키우기 (다층)" · 미충진 · epi 안 빈 공간. S/D 저항↑, CA가 void로 떨어지면 open.
+  SD10:   'P epi 덜 자람',   // 스텝 17 "S/D epi 키우기 (다층)" · 미충진 · epi가 목표 높이까지 못 자람. 저항↑, CA 깊이 맞지 않음.
+  SD11:   'ILD0 void',   // 스텝 18 "ILD0 덮고 평탄화 → 틀 완성" · 미충진 · 게이트 사이 좁은 틈 void. CA 금속이 번지면 이웃 CA와 short.
+
+  // ── RPG (스텝 19~) ──
+  RPG1:   '게이트 홈 폴리 잔류',   // 스텝 19 "폴리 빼기" · 미제거 · 폴리가 홈 바닥 구석에 남음. HK·메탈 미충진 → 게이트 이상.
+  RPG2:   'SiGe 잔류',   // 스텝 20 "SiGe 빼기 (channel release)" · 미제거 · sheet 사이 SiGe 덜 녹음. 그 틈에 게이트 못 들어감.
+  RPG3:   'sheet 붙음',   // 스텝 20 "SiGe 빼기 (channel release)" · 접촉·정렬 · 세정·건조 중 sheet끼리 달라붙음. 사이에 게이트 못 들어감.
+  RPG4:   'sheet 깎임',   // 스텝 20 "SiGe 빼기 (channel release)" · 손실 · SiGe 빼는 식각에 sheet 일부가 같이 깎임. 채널 전류 경로 끊김.
+  RPG5:   'eSiGe 깎임 (식각 침투)',   // 스텝 20 "SiGe 빼기 (channel release)" · 손실 · L1D(막기 층)가 얇은 곳으로 SiGe 빼는 식각이 들어가 고농도 L2까지 파냄. 이후 게이트 금속이 그 자리로 들어가 PC–eSiGe short.
+  SD5:    'inner spacer 미형성',   // 스텝 21 "inner spacer 넣기 (후형성)" · 미충진 · sheet 사이 홈 끝 하나에 inner spacer가 안 들어감. 이후 게이트 금속이 S/D epi에 바로 닿음 → Ig↑, short.
+
+  // ── RMG (스텝 22~) ──
+  MG1:    'HK 손실',   // 스텝 22 "IL · HK 입히기" · 손실 · sheet 둘레 HK 일부 없음. 게이트–채널 누설.
+  MG2:    'N 쪽 WFM-P 덜 걷힘',   // 스텝 24 "N 쪽 WFM-P 걷어내기" · 미제거 · N 쪽에 WFM-P가 남음. 인접 NMOS Vt 이상.
+  MG3:    'P 쪽 WFM-P 손실',   // 스텝 24 "N 쪽 WFM-P 걷어내기" · 손실 · N 쪽 걷어낼 때 P 쪽 WFM-P까지 깎임. PMOS Vt 이상.
+  MG4:    'WFM-N 미충진',   // 스텝 25 "WFM-N 입히기" · 미충진 · N 쪽 sheet 사이를 WFM-N이 다 못 채움.
+  MG5:    'WFM-N 누락',   // 스텝 26 "게이트 메탈 채우기 · 평탄화" · 미충진 · N 쪽 sheet 사이에 WFM-N 대신 fill 금속이 들어감. NMOS Vt 이상.
+  MG6:    '게이트 메탈 void',   // 스텝 26 "게이트 메탈 채우기 · 평탄화" · 미충진 · 좁은 게이트 홈 미충진. 게이트 저항↑, CB가 떨어지면 open.
+  MG7:    '게이트–S/D epi short',   // 스텝 26 "게이트 메탈 채우기 · 평탄화" · 접촉·정렬 · inner spacer 빈 곳으로 게이트 금속이 epi에 닿음.
+  MG8:    '게이트 CMP 후 윗면 잔류',   // 스텝 26 "게이트 메탈 채우기 · 평탄화" · 미제거 · 게이트 CMP 후 표면에 막이 남음. 게이트끼리 이어질 수 있음.
+  MG9:    '게이트 과리세스',   // 스텝 27 "게이트 낮추고 cap 덮기" · 손실 · 게이트를 너무 깊이 파서 금속이 얇음. 저항↑, CB 미착지 위험.
+  MG10:   '게이트 금속 손실',   // 스텝 27 "게이트 낮추고 cap 덮기" · 손실 · 게이트 금속 일부가 깎여 나감. 저항↑.
+
+  // ── CTSDB (스텝 28~) ──
+  CT1:    'CT 미분리',   // 스텝 28 "CT: 게이트 끊기" · 미제거 · CT 바닥에 게이트 금속 잔류. 끊겨야 할 게이트가 붙어 있음.
+  CT2:    'CT 옆 게이트 산화',   // 스텝 28 "CT: 게이트 끊기" · 변질 · CT 식각 후 드러난 게이트 금속 옆면이 산화. 저항↑.
+  CT3:    'CT 옆 게이트 깎임',   // 스텝 28 "CT: 게이트 끊기" · 손실 · CT 식각이 옆으로 번져 게이트 금속이 파임.
+  CT4:    'CT 식각 N epi 손상',   // 스텝 28 "CT: 게이트 끊기" · 손실 · CT 식각이 옆 N epi까지 파고듦.
+  SDB1:   'SDB 깊이 부족',   // 스텝 29 "SDB: active 끊기" · 미제거 · SDB가 sub-fin을 다 못 끊음. 옆 셀과 바닥으로 누설.
+
+  // ── MOL (스텝 32~) ──
+  CA1:    '실리사이드–게이트 short',   // 스텝 32 "실리사이드 + CA 채우기" · 접촉·정렬 · 실리사이드가 spacer 아래로 번져 게이트에 닿음.
+  CA2:    'Ti 확산',   // 스텝 32 "실리사이드 + CA 채우기" · 변질 · 라이너 Ti가 epi 속으로 퍼짐. 누설.
+  CA3:    'CA CMP 후 금속 잔류',   // 스텝 32 "실리사이드 + CA 채우기" · 미제거 · CA 사이 윗면에 금속이 남아 이웃 CA가 이어짐.
+  CA4:    'CA 라이너 손상',   // 스텝 32 "실리사이드 + CA 채우기" · 손실 · CA 옆벽 라이너가 깎여 틈이 생김. 저항↑.
+  CA5:    'CA 미분리',   // 스텝 32 "실리사이드 + CA 채우기" · 미제거 · 이웃 CA가 갈라지지 않고 이어짐.
+  CA6:    'CA 내부 void (배리어 부족)',   // 스텝 32 "실리사이드 + CA 채우기" · 미충진 · 배리어가 얇아 금속이 다 못 채움. 저항↑·open.
+  CA7:    'CA–게이트 short',   // 스텝 32 "실리사이드 + CA 채우기" · 접촉·정렬 · CA가 게이트 쪽으로 어긋나고 cap이 깎여 게이트 금속에 닿음.
+  CB1:    'CB 미착지',   // 스텝 33 "CB 만들기" · 미제거 · CB 바닥이 게이트 금속까지 못 내려감.
+  CB2:    'CB 바닥 번짐',   // 스텝 33 "CB 만들기" · 접촉·정렬 · CB 바닥이 게이트 옆으로 터져 나감. spacer·S/D 쪽 short 위험.
+  CB3:    'CB–CA short',   // 스텝 33 "CB 만들기" · 접촉·정렬 · CB와 이웃 CA가 이어짐.
+  MX1:    'via 미착지',   // 스텝 34 "절연막 덮고 VA 만들기" · 접촉·정렬 · via가 아래 CA에서 벗어나 걸침. 접촉 면적↓, open.
+
+  // ── BEOL (스텝 35~) ──
+  MX2:    '배선 사이 절연막 void',   // 스텝 35 "M0: 첫 배선" · 미충진 · 배선 사이 절연막 안 빈 공간. 금속이 번지면 short.
+  MX3:    '배선 붙음',   // 스텝 35 "M0: 첫 배선" · 접촉·정렬 · 이웃 배선이 이어짐.
+  MX4:    '배선 끊김',   // 스텝 35 "M0: 첫 배선" · 손실 · 배선 일부 끊김·void.
+};
+/* ▲▲▲ 불량 명칭 끝 ▲▲▲ */
+</script>
+<meta charset="utf-8">
+<title>GAA 공정 플로우</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#161b21;--panel:#1f262e;--line:#2f3a45;--ink:#e8edf2;--sub:#9aa8b6;--acc:#ffd166;--x:#ff6b6b;--y:#4dabf7;--p:#51cf66}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:#2a333d;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{background:#34404c}
+button.on{background:#3d5a80;border-color:#5b7fa8}
+button:disabled{opacity:.35;cursor:default}
+#app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);background:#12161b}
+header h1{font-size:17px;margin:0;white-space:nowrap}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}
+#tabs button{padding:5px 12px;font-weight:600}
+#tabs .sep{width:1px;background:var(--line);margin:0 6px}
+#tabs .s2{opacity:.4}
+#session{margin-left:auto;color:var(--sub);font-size:13px;white-space:nowrap}
+#mid{display:grid;grid-template-columns:1fr 300px;min-height:0}
+#mid.nopanel{grid-template-columns:1fr 0}
+#stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 40%,#26313c 0%,#161b21 75%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#cv:active{cursor:grabbing}
+#hud{position:absolute;left:16px;top:12px;pointer-events:none;max-width:60%}
+#hud .mod{font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.5px}
+#hud .ttl{font-size:28px;font-weight:700;text-shadow:0 2px 8px #000a}
+#hud .cut{margin-top:4px;font-size:14px;color:var(--sub)}
+#tip{position:absolute;pointer-events:none;background:#000c;color:#fff;padding:4px 8px;border-radius:5px;font-size:13px;display:none;white-space:nowrap}
+#axes{position:absolute;right:12px;bottom:10px;width:84px;height:84px;pointer-events:none}
+aside{overflow-y:auto;border-left:1px solid var(--line);background:var(--panel);padding:10px 12px}
+#mid.nopanel aside{display:none}
+aside h3{font-size:12px;color:var(--sub);margin:14px 0 6px;letter-spacing:.5px}
+aside h3:first-child{margin-top:2px}
+.row{display:flex;gap:4px;flex-wrap:wrap}
+.row button{flex:1 1 auto;padding:4px 6px;font-size:13px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:3px 0;cursor:pointer}
+.chk input{accent-color:#5b7fa8}
+input[type=range]{width:100%}
+#cutTxt{font-size:12.5px;color:var(--sub);margin-top:2px;min-height:18px}
+#mats .m{display:flex;align-items:center;gap:7px;font-size:13px;padding:2px 4px;border-radius:4px;cursor:pointer}
+#mats .m:hover{background:#2a333d}
+#mats .m.off{opacity:.35}
+#mats .sw{width:14px;height:14px;border-radius:3px;flex:none;border:1px solid #0006}
+#mats .new{font-size:10.5px;background:var(--acc);color:#222;border-radius:3px;padding:0 4px;margin-left:auto;font-weight:700}
+#defs .chk.dis{opacity:.35;cursor:default}
+#defs small{color:var(--sub)}
+#defs .cd{font-family:Consolas,monospace;font-size:11.5px;color:#9ec5fe;min-width:38px;display:inline-block}
+#defs .el{color:var(--sub);margin-left:4px;font-size:10.5px}
+#defs .dt{font-size:11.5px;color:var(--acc);margin:7px 0 1px;font-weight:700}
+#defs .nw{color:#222;background:var(--acc);border-radius:3px;padding:0 4px;font-size:10.5px}
+#why{position:absolute;left:16px;bottom:14px;max-width:min(620px,70%);background:#0d1116e8;border:1px solid #3d5a80;border-radius:10px;padding:12px 16px;display:none;font-size:16px;line-height:1.5}
+#why .wt{font-weight:700;color:var(--acc);margin-bottom:6px;font-size:15px}
+#why .wr{display:grid;grid-template-columns:72px 1fr;gap:8px;margin:3px 0}
+#why .wr b{color:#9ec5fe;font-weight:700}
+#bWhy{white-space:nowrap;font-weight:700}
+#info{font-size:13px;background:#171c22;border:1px solid var(--line);border-radius:6px;padding:8px;min-height:60px}
+#info b{font-size:14px}
+#info .k{color:var(--acc);margin-top:5px}
+.hint{font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+footer{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);background:#12161b}
+footer .nav{font-size:22px;padding:6px 16px}
+#say{font-size:19px}
+#say .kind{display:inline-block;font-size:13px;font-weight:700;background:#3d5a80;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+#dots{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+#dots i{width:22px;height:6px;border-radius:3px;background:#3a4652;cursor:pointer}
+#dots i.done{background:#6d87a6}
+#dots i.cur{background:var(--acc)}
+#dots i.gap{width:8px;background:none;cursor:default}
+#count{font-size:13px;color:var(--sub);white-space:nowrap}
+/* 상세 보기 */
+#detail{position:fixed;inset:0;background:#0f1317f2;display:none;grid-template-rows:auto 1fr;z-index:20}
+#detail.show{display:grid}
+#dtop{display:flex;gap:8px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#dtop .t{font-size:18px;font-weight:700;margin-right:10px}
+#dbody{display:grid;grid-template-columns:1fr 330px;grid-template-rows:1fr 1fr;gap:10px;padding:10px;min-height:0}
+#secX{grid-column:1;grid-row:1}#secY{grid-column:1;grid-row:2}#dside{grid-column:2;grid-row:1/3}
+.sec{position:relative;background:#0b0e11;border:1px solid var(--line);border-radius:8px;min-height:0;overflow:hidden}
+.sec canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sec .lab{position:absolute;left:10px;top:6px;font-weight:700;font-size:15px;pointer-events:none;text-shadow:0 1px 3px #000}
+#dside{display:flex;flex-direction:column;gap:8px;min-height:0}
+#mini{position:relative;height:230px;background:#0b0e11;border:1px solid var(--line);border-radius:8px}
+#mini canvas{position:absolute;inset:0;width:100%;height:100%}
+#dinfo{flex:1;overflow-y:auto;font-size:13px;background:#171c22;border:1px solid var(--line);border-radius:8px;padding:9px}
+#dinfo table{border-collapse:collapse;width:100%;margin-top:4px}
+#dinfo td{padding:2px 4px;border-bottom:1px solid #2a333d;font-size:12.5px}
+#dinfo .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000d;z-index:99;padding:30px;font-size:16px}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <h1>GAA 공정 플로우</h1>
+  <div id="tabs"></div>
+  <div id="session"></div>
+ </header>
+ <div id="mid">
+  <div id="stage">
+   <canvas id="cv"></canvas>
+   <div id="hud"><div class="mod" id="hudMod"></div><div class="ttl" id="hudTtl"></div><div class="cut" id="hudCut"></div></div>
+   <canvas id="axes" width="168" height="168"></canvas>
+   <div id="tip"></div>
+   <div id="why"></div>
+  </div>
+  <aside>
+   <h3>보기</h3>
+   <div class="row" id="views">
+    <button data-v="iso">3D</button><button data-v="front">정면 (X-cut 방향)</button>
+    <button data-v="side">측면 (Y-cut 방향)</button><button data-v="top">위 (레이아웃)</button>
+   </div>
+   <div class="row" style="margin-top:4px"><button id="bFit">전체 보기 (0)</button></div>
+   <div class="row" style="margin-top:4px"><button id="bReview">앞 회차 빠르게 복습 (R)</button></div>
+   <h3>자르기 (C)</h3>
+   <div class="row" id="cuts">
+    <button data-c="">없음</button><button data-c="X">X-cut</button><button data-c="Y">Y-cut</button><button data-c="P">평면</button>
+   </div>
+   <input id="cutPos" type="range" step="0.5">
+   <div id="cutTxt"></div>
+   <h3>표시</h3>
+   <label class="chk"><input type="checkbox" id="oHl" checked>이번 스텝 변화 강조</label>
+   <div style="font-size:11.5px;color:var(--sub);margin:-2px 0 4px 24px">노랑 깜빡임 = 새로 생김 · 빨간 반투명 = 깎여 나감</div>
+   <label class="chk"><input type="checkbox" id="oDim">이전에 생긴 것 흐리게</label>
+   <label class="chk"><input type="checkbox" id="oAnim" checked>스텝 넘길 때 움직임</label>
+   <label class="chk"><input type="checkbox" id="oScribe" checked>칩 바깥(스크라이브) 보이기</label>
+   <label class="chk"><input type="checkbox" id="oDiel">절연막(ILD·low-k) 숨기기</label>
+   <h3>불량 보기</h3>
+   <div id="defs"></div>
+   <h3>지금 있는 물질 (클릭: 숨기기)</h3>
+   <div id="mats"></div>
+   <h3>클릭한 곳</h3>
+   <div id="info">3D에서 부품 클릭 시 설명 표시.</div>
+   <div class="row" style="margin-top:10px"><button id="bDetail">상세 보기 (Space)</button><button id="bNotes">발표자 노트 (N)</button></div>
+   <div class="hint">
+    다음/이전: PgDn·PgUp, →·← (클리커 가능)<br>
+    W: 이 스텝 목적·이유 보기<br>
+    처음/끝: Home·End · 자르는 위치: ↑·↓ (Shift = 크게)<br>
+    회전: 드래그 · 이동: 우클릭 드래그 · 확대: 휠<br>
+    북마크: Shift+1~9 저장, 1~9 불러오기<br>
+    H: 화면만 크게 (패널 숨기기) · R: 앞 회차까지 복습 재생/멈춤
+   </div>
+  </aside>
+ </div>
+ <footer>
+  <button class="nav" id="bPrev" title="이전 (PgUp)">◀</button>
+  <div><div style="display:flex;gap:10px;align-items:center"><button id="bWhy" title="목적·이유 (W)">왜? (W)</button><div id="say"></div></div><div id="dots"></div></div>
+  <div style="display:flex;align-items:center;gap:10px"><span id="count"></span><button class="nav" id="bNext" title="다음 (PgDn)">▶</button></div>
+ </footer>
+</div>
+
+<div id="detail">
+ <div id="dtop">
+  <span class="t" id="dTitle"></span>
+  <button id="dCmp">이전 스텝과 비교 (M)</button>
+  <button id="dTem">보기: 색상 (T)</button>
+  <button id="dRuler">자 (G)</button>
+  <button id="dReset">확대 초기화</button>
+  <span style="flex:1"></span>
+  <button id="dPrev">◀ 이전 스텝</button><button id="dNext">다음 스텝 ▶</button>
+  <button id="dClose">닫기 (Esc)</button>
+ </div>
+ <div id="dbody">
+  <div class="sec" id="secX"><canvas></canvas><div class="lab" style="color:var(--x)"></div></div>
+  <div class="sec" id="secY"><canvas></canvas><div class="lab" style="color:var(--y)"></div></div>
+  <div id="dside">
+   <div id="mini"><canvas></canvas></div>
+   <div id="dinfo"></div>
+  </div>
+ </div>
+</div>
+<div id="err"></div>
+
+<script>/* ── js/process_data.js ── */
+/* =====================================================================
+   공정 데이터 파일 — 이 파일만 고쳐서 팀 기준에 맞춰 씀.
+   - 기본값은 논문·학회 수준의 일반 GAA 공정. 회사 고유 값 아님.
+   - 회사 실제 값(물질, 두께, 순서, 불량 명칭)으로 바꾼 파일은 회사 PC 밖으로 내보내지 말 것.
+   - 메모장으로 열어 따옴표 안 글자만 바꾸면 됨. 저장 인코딩은 UTF-8.
+   ===================================================================== */
+
+/* ── 물질 ───────────────────────────────────────────────
+   name : 화면 이름 / color : 색 / haadf : TEM(HAADF) 밝기 0~1 (무거운 원소일수록 밝음, BF는 반대로 계산)
+   op : 불투명도 (1 = 불투명) / desc : 무엇이고 왜 있는지 / fa : 분석에서 볼 점 */
+window.MATERIALS = {
+  si_sub: { name: 'Si 기판', color: '#8b9099', haadf: 0.40,
+    desc: '실리콘 웨이퍼. 모든 공정의 출발점.',
+    fa: '기판 결함(전위)이 위로 올라오면 누설 경로가 됨.' },
+  pwell: { name: 'P-well (Si, 붕소 주입)', color: '#8fa0c4', haadf: 0.40,
+    desc: 'NMOS 자리. 붕소(B)를 이온주입해 P형으로 만듦.',
+    fa: '도핑은 TEM 사진으로 안 보임(색은 설명용). 웰 문제는 전기 측정·SIMS로 확인.' },
+  nwell: { name: 'N-well (Si, 인 주입)', color: '#c4a08f', haadf: 0.40,
+    desc: 'PMOS 자리. 인(P)·비소(As)를 이온주입해 N형으로 만듦.',
+    fa: '웰 경계가 어긋나면 N/P 간 누설·래치업. 사진으로는 안 보임.' },
+  dmg: { name: '주입 손상층', color: '#b197fc', haadf: 0.38, op: 0.55,
+    desc: '이온주입 직후 표면 근처 결정이 깨진 층. 어닐로 회복됨.',
+    fa: '남으면 결함(전위)이 위 epi로 이어지고 누설 경로가 됨.' },
+  dnw: { name: 'Deep N-well', color: '#a9805f', haadf: 0.40,
+    desc: 'P-well 아래에 깊게 넣은 N형 층. p형 기판과 P-well을 전기적으로 분리.',
+    fa: '사진으로는 안 보임. 분리 불량은 기판 노이즈·누설로 나타남.' },
+  cil: { name: 'CIL (측벽 라이너)', color: '#d0ebff', haadf: 0.20,
+    desc: 'STI를 채우기 전 NS 패턴 측벽에 입히는 얇은 라이너. 측벽 보호와 깨끗한 계면.',
+    fa: '얇거나 빠지면 측벽 산화(폭 감소·SiGe 변질), 계면 누설. 너무 두꺼우면 STI void.' },
+  dox: { name: '더미 산화막', color: '#fff3bf', haadf: 0.18,
+    desc: '드러난 적층부 표면을 얇게 산화한 막. 폴리 아래에서 적층부를 보호하고, 폴리 뺄 때 멈춤 층 역할.',
+    fa: '덜 제거되면 IL·HK 계면 이상. 너무 두꺼우면 sheet가 깎임.' },
+  sige: { name: 'SiGe (희생층)', color: '#e2c27a', haadf: 0.58,
+    desc: 'sheet 사이에 끼워 두는 임시 층. 나중에 선택 식각으로 빼고 그 자리를 게이트가 채움.',
+    fa: 'Ge 때문에 TEM(HAADF)에서 Si보다 밝음. 덜 빠지면(잔류) sheet 사이가 막힘.' },
+  si_ch: { name: 'Si (채널 sheet)', color: '#c7d3e0', haadf: 0.40,
+    desc: '전류가 흐르는 채널. 3장이 위아래로 쌓여 있음.',
+    fa: 'sheet 두께, 휨, 끊김, 붙음(stiction) 확인.' },
+  hm: { name: 'SiN 하드마스크', color: '#6c7a96', haadf: 0.30,
+    desc: '식각 때 아래를 지키는 단단한 막. 역할이 끝나면 벗겨 냄.',
+    fa: '덜 벗겨지면 다음 막 들뜸·단차.' },
+  sti: { name: 'SiO₂ (STI)', color: '#7fb3dd', haadf: 0.18,
+    desc: 'NS 패턴 사이를 채운 산화막. 이웃 소자끼리 전기적으로 분리.',
+    fa: 'TEM에서 어둡게 보임. void, 높이(recess) 편차, 바닥 누설 확인.' },
+  poly: { name: '폴리 Si (더미 게이트)', color: '#d4a373', haadf: 0.40,
+    desc: '게이트 자리를 잡아 두는 임시 게이트. 2회차에서 빼고 메탈 게이트로 교체.',
+    fa: '패터닝 후 바닥 잔류(footing) 시 이후 epi·메탈 형상 이상.' },
+  spc: { name: 'SiN gate spacer', color: '#8fd0c8', haadf: 0.30,
+    desc: '게이트 양옆 벽. 게이트와 S/D(나중엔 CA) 사이 간격 확보.',
+    fa: '얇거나 깨지면 게이트–S/D, 게이트–CA short.' },
+  isp: { name: 'Inner spacer (후형성)', color: '#2f9c97', haadf: 0.30,
+    desc: 'SiGe를 뺀 뒤 sheet 사이 홈의 S/D 쪽 끝에 넣는 절연막. 게이트 금속과 S/D epi를 가름.',
+    fa: '없거나 얇으면 게이트–S/D 누설(Ig↑)·short. X-cut에서 sheet 사이 홈 끝마다 있는지 확인.' },
+  epi_n: { name: 'S/D epi N (불량 표시용)', color: '#e3a06b', haadf: 0.42,
+    desc: 'NMOS 소스/드레인. 인(P)을 넣은 Si를 결정으로 성장.',
+    fa: '결정 결함, 내부 void, 이웃 epi와 merge, 이상 성장(터짐).' },
+  epi_p: { name: 'S/D epi P (불량 표시용)', color: '#9b7bd1', haadf: 0.56,
+    desc: 'PMOS 소스/드레인. 붕소(B)를 넣은 SiGe를 성장. 채널을 눌러 정공 이동을 도움.',
+    fa: 'Ge 때문에 TEM에서 밝음. 결함, 내부 void, merge, 이상 성장(터짐).' },
+  epi_n0: { name: 'eSD L0 (undoped Si)', color: '#f8d3a6', haadf: 0.40,
+    desc: 'N S/D의 첫 층. 도핑 없는 Si. indent 홈을 채우고, 나중에 SiGe 빼는 식각을 막아 줌.',
+    fa: '얇거나 끊기면 식각 침투, 게이트–S/D short.' },
+  epi_n1: { name: 'eSD L1 (Si:As)', color: '#eda469', haadf: 0.43,
+    desc: 'N S/D 둘째 층. 비소(As) 도핑. 채널 쪽 접합을 만듦.',
+    fa: '두께·농도 편차 → 저항·누설 편차.' },
+  epi_n2: { name: 'eSD L2 (Si:P)', color: '#d9782f', haadf: 0.42,
+    desc: 'N S/D 본체. 인(P) 고농도 도핑. 저항을 낮춤.',
+    fa: 'void, 결함, 과성장(merge·터짐).' },
+  epi_p1d: { name: 'eSiGe L1D (저농도 Ge)', color: '#d0bfff', haadf: 0.48,
+    desc: 'P S/D 첫 층. Ge가 적어 SiGe 빼는 식각에 잘 안 깎임 → 막기 층. indent 홈을 채움.',
+    fa: '얇으면 식각이 고농도 L2로 침투 → 게이트–eSiGe short.' },
+  epi_pf: { name: 'eSiGe FL2 (농도 경사)', color: '#b197fc', haadf: 0.54,
+    desc: 'Ge 농도를 서서히 올리는 완충층. 격자 차이로 생기는 결함을 막음.',
+    fa: '없으면 L1D–L2 사이 결함(전위).' },
+  epi_p2: { name: 'eSiGe L2 (고농도 Ge)', color: '#8459d6', haadf: 0.62,
+    desc: 'P S/D 본체. 대부분의 부피. 채널을 눌러 정공 이동을 높이고 저항을 낮춤.',
+    fa: 'void, 결함, 과성장. 식각 침투 시 가장 잘 깎이는 층.' },
+  epi_p3: { name: 'eSiGe L3 (상부)', color: '#c5b3f5', haadf: 0.50,
+    desc: '맨 위 얇은 층. 위 실리사이드·컨택과의 계면용.',
+    fa: '두께 편차 → 실리사이드·컨택 저항 편차.' },
+  ild0: { name: 'ILD0 (SiO₂)', color: '#bcd3ea', haadf: 0.17, op: 0.32,
+    desc: '게이트 사이를 채우는 절연막. CMP로 폴리 윗면을 드러냄.',
+    fa: '좁은 틈 미충진 시 void. 나중에 CA가 void로 번지면 short.' },
+  il: { name: 'IL (계면 SiO₂)', color: '#f1e9c9', haadf: 0.18,
+    desc: 'Si 채널 표면에만 생기는 아주 얇은 산화막. HK와 Si 사이 계면을 안정화.',
+    fa: 'TEM에서 sheet 바로 바깥 얇은 어두운 띠. 두께 편차 → Vt 편차.' },
+  hk: { name: 'HK (HfO₂ 계열)', color: '#ff922b', haadf: 0.85,
+    desc: '유전율 높은 게이트 절연막. 얇아도 누설이 적음. sheet를 사방에서 감쌈.',
+    fa: 'Hf 때문에 TEM에서 sheet 둘레가 밝은 고리. 끊김·얇아짐 → 게이트 누설.' },
+  wfm_p: { name: 'WFM-P (TiN 계열)', color: '#4c6ef5', haadf: 0.52,
+    desc: 'PMOS 문턱전압(Vt)을 정하는 일함수 금속. sheet 사이 좁은 틈까지 채움.',
+    fa: '미충진 void, N/P 경계 위치 이상 → Vt 이상.' },
+  wfm_n: { name: 'WFM-N (TiAl 계열)', color: '#e64980', haadf: 0.48,
+    desc: 'NMOS Vt를 정하는 일함수 금속. Al이 들어간 막을 많이 씀.',
+    fa: 'P 쪽 WFM 위에도 덮임. 두께·조성 편차 = Vt 편차. EDS로 Al·Ti 분포 확인.' },
+  gfill: { name: '게이트 메탈 fill (W 등)', color: '#3f9a52', haadf: 0.95,
+    desc: '남은 게이트 공간을 채우는 저저항 금속. 이로써 진짜 게이트 완성.',
+    fa: 'TEM에서 가장 밝음. 좁은 곳 void, 높이(recess) 편차 확인.' },
+  cap: { name: 'SiN gate cap', color: '#c3c9d1', haadf: 0.30,
+    desc: '게이트 위 SiN 뚜껑. CA가 조금 어긋나도 게이트에 닿지 않게 막음(SAC).',
+    fa: '얇거나 깎이면 CA–게이트 short. CB는 이걸 뚫고 내려감.' },
+  ct: { name: 'CT (게이트 cut, SiN)', color: '#be4bdb', haadf: 0.30,
+    desc: '게이트 줄을 끊고 절연막으로 채운 곳. 한 줄 게이트를 둘로 나눔.',
+    fa: '덜 파서 바닥에 메탈이 남으면 미분리(short).' },
+  sdb: { name: 'SDB (diffusion break)', color: '#f59f00', haadf: 0.25,
+    desc: '게이트 하나 자리를 파고 NS 패턴까지 끊어 절연막으로 채운 곳. 옆 셀과 active 분리.',
+    fa: '덜 파서 sheet·sub-fin이 이어지면 옆 셀과 누설. 깊이 확인.' },
+  ild1: { name: 'ILD (SiO₂, 게이트 위)', color: '#bcd3ea', haadf: 0.17, op: 0.30,
+    desc: '게이트 위, 컨택 높이를 덮는 절연막. CA·CB·VA가 이 안에 위치.',
+    fa: 'void, 컨택 간 누설 경로 확인.' },
+  sil: { name: '실리사이드 (TiSi 등)', color: '#343a40', haadf: 0.60,
+    desc: 'epi와 CA 금속 사이 저항을 낮추는 금속-Si 화합물 층.',
+    fa: '두께 편차, 미형성(고저항). epi 꼭대기 바로 위 얇은 띠.' },
+  ca: { name: 'CA (S/D 컨택)', color: '#d64545', haadf: 0.93,
+    desc: 'S/D epi에 꽂히는 컨택. 얇은 라이너(Ti/TiN) 안에 금속을 채움.',
+    fa: 'CA–게이트 short(cap 깎임), 바닥 open, void.' },
+  cb: { name: 'CB (게이트 컨택)', color: '#e76fa6', haadf: 0.93,
+    desc: '게이트 메탈에 꽂히는 컨택. gate cap을 뚫고 내려감.',
+    fa: '바닥 미착지 open, 인접 CA와 short.' },
+  va: { name: 'VA (via)', color: '#f2c94c', haadf: 0.93,
+    desc: 'CA·CB를 위 M0로 잇는 짧은 기둥.',
+    fa: '오정렬·바닥 미개구 시 open·고저항.' },
+  imd: { name: '저유전 절연막 (low-k)', color: '#cfe8d0', haadf: 0.12, op: 0.28,
+    desc: '배선 사이 절연막. 배선 간 간섭(용량)을 줄이려 유전율 낮은 막 사용.',
+    fa: '기계적으로 약해 손상·들뜸 잘 생김. 배선 간 누설·void.' },
+  m0: { name: 'M0 (첫 배선)', color: '#9a6b3f', haadf: 0.80,
+    desc: '트랜지스터 바로 위 첫 배선. X 방향(가로)으로 지나감.',
+    fa: '끊김(open), 이웃 선과 붙음(bridge), void.' },
+  v0: { name: 'V0 (via)', color: '#ffe066', haadf: 0.80,
+    desc: 'M0와 M1을 잇는 기둥.',
+    fa: '오정렬, open.' },
+  m1: { name: 'M1 (둘째 배선)', color: '#c08552', haadf: 0.80,
+    desc: 'M0 위 배선. M0와 직각(Y, 세로)으로 지나감. 위로 갈수록 방향을 바꿔 가며 쌓음.',
+    fa: '끊김, bridge, via와 정렬.' },
+  residue: { name: '잔류물', color: '#f783ac', haadf: 0.55,
+    desc: '불량 예시. 지워졌어야 할 막이 남아 있음.',
+    fa: '성분 분석(EDS)으로 무엇이 남았는지 확인.' },
+  gox: { name: '금속 산화막 (변질)', color: '#ced4da', haadf: 0.35,
+    desc: '불량 예시. 드러난 금속 표면이 산화돼 변질된 층.',
+    fa: 'TEM에서 금속보다 어두운 얇은 띠. 저항↑.' },
+  ti: { name: 'Ti (확산·잔류)', color: '#74c0fc', haadf: 0.50,
+    desc: '불량 예시. 컨택 라이너의 Ti가 퍼지거나 남은 것.',
+    fa: 'EDS로 Ti 분포 확인. 누설·short 경로.' },
+  void: { name: '빈 공간 (void·미형성)', color: '#1a1a1a', haadf: 0.02,
+    desc: '불량 예시. 채워져야 할 곳이 비어 있음.',
+    fa: 'TEM(HAADF)에서 까맣게, BF에서 하얗게 보임.' },
+};
+
+/* ── 치수 (모식도 단위. 실제 nm와 다름) ───────────────── */
+window.DIM = {
+  X: [-48, 48], Y: [-34, 34], Z: [-22, 46],
+  SCRIBE_X: [50, 68],                    // 칩 바깥(스크라이브) 영역: 오른쪽
+  ZL_KEY: [[53, 65, -2, 2], [57, 61, -6, 6]],   // 정십자 정렬 키 (가로 막대, 세로 막대)
+  GATES: [-30, 0, 30],                   // 게이트 중심 X
+  GATE_HALF: 5,                          // 게이트 반폭
+  SPACER: 2,                             // spacer 두께
+  GATE_Y: [-30, 30],                     // 게이트 길이(Y)
+  // NS 패턴 줄. segs: 이어진 구간(없으면 끝까지). N 줄은 가운데가 끊긴 모양(태극기 괘처럼)
+  STRIPES: [ { y0: -15, y1: -7, t: 'N', segs: [[-48, -19], [-11, 48]] }, { y0: 7, y1: 15, t: 'P' } ],   // NS 패턴(active) 줄
+  WELL_Z: [-16, 0],
+  SUBFIN_Z: [-10, 0],                    // NS 패턴 식각 깊이(sub-fin)
+  SL: [ ['sige', 0, 2], ['si_ch', 2, 4], ['sige', 4, 7], ['si_ch', 7, 9], ['sige', 9, 12], ['si_ch', 12, 14] ],
+  HM_Z: [14, 17],
+  STI_TOP: -0.5,
+  STI_GAPS: [ [-34, -15.3], [-6.7, 6.7], [15.3, 34] ],
+  T_CIL: 0.3, T_DOX: 0.3, T_ISP: 1,
+  DNW_Z: [-20, -16], DMG_Z: [-2, 0],
+  EPI_T1: 1, EPI_T2: 0.8,             // S/D 첫 층(L0·L1D), 둘째 층(L1·FL2) 두께
+  POLY_Z: [-0.5, 24],
+  GHM_Z: [24, 27],
+  EPI_TOP: 15,
+  // ── 2회차 ──
+  T_IL: 0.4, T_HK: 0.5, T_WFMP: 0.8, T_WFMN: 0.6,        // 게이트 막 두께 (모식)
+  CAP_Z: [20, 24],
+  CT: { gate: -30, y: [-2, 2] },                         // 왼쪽 게이트를 N/P 둘로 끊음
+  SDB_GATE: 30, SDB_DEPTH: -8,                           // 오른쪽 게이트 자리를 SDB로
+  ILD1_Z: [24, 30], ILD2_Z: [30, 34], M0_Z: [34, 38], V0_Z: [38, 40], M1_Z: [40, 44],
+  CA_LIST: [
+    { x0: -20, x1: -10, y0: -16, y1: 16 },      // N·P 같이 잡는 컨택
+    { x0: 10, x1: 20, y0: -16, y1: -6 },
+    { x0: 10, x1: 20, y0: 6, y1: 16 },
+    { x0: -46, x1: -40, y0: -16, y1: -6 },
+    { x0: 40, x1: 46, y0: 6, y1: 16 },          // SDB 건너편(옆 셀)
+  ],
+  CB_SITES: [ { g: -30, y0: -28, y1: -24 }, { g: -30, y0: 24, y1: 28 }, { g: 0, y0: -28, y1: -24 } ],
+  VA_SITES: [ [-17, -13, -2, 2], [13, 17, -13, -9], [13, 17, 9, 13], [-45, -41, -13, -9],
+              [-32, -28, -28, -24], [-32, -28, 24, 28], [-2, 2, -28, -24] ],
+  M0_LINES: [ [-36, -24, -28, -24], [-6, 6, -28, -24], [-36, -24, 24, 28], [-24, 0, -2, 2],
+              [-48, -36, -13, -9], [8, 24, -13, -9], [8, 24, 9, 13] ],
+  V0_SITES: [ [-17, -13, -2, 2], [13, 17, -13, -9], [13, 17, 9, 13], [-32, -28, -28, -24] ],
+  M1_LINES: [ [-17, -13, -34, 34], [13, 17, -34, 34], [-32, -28, -34, 34] ],
+};
+
+/* ── 모듈 (위쪽 탭) ─────────────────────────────────── */
+window.MODULES = [
+  { id: 'ZL',    name: 'ZL·Well', session: 1 },
+  { id: 'NS',    name: 'NS',      session: 1 },
+  { id: 'PC',    name: 'PC',      session: 1 },
+  { id: 'SD',    name: 'SD',      session: 1 },
+  { id: 'RPG',   name: 'RPG',     session: 2 },
+  { id: 'RMG',   name: 'RMG',     session: 2 },
+  { id: 'CTSDB', name: 'CT·SDB',  session: 2 },
+  { id: 'MOL',   name: 'MOL',     session: 3 },
+  { id: 'BEOL',  name: 'BEOL',    session: 3 },
+];
+
+/* ── 스텝 ─────────────────────────────────────────────
+   title : 제목 / kind : 공정 종류 / say : 화면 아래 한 줄
+   why   : "왜?" 칸 — aim 목적, reason 이유, risk 잘못되면
+   notes : 발표자 노트 (노트 창에만) / tem : 이 스텝 직후 TEM 단면
+   형상은 js/process.js에 있음. 순서를 바꾸면 그 파일도 같이 고쳐야 함. */
+window.STEPS = [
+  { key: 'BARE', module: 'ZL', title: '시작: 맨 웨이퍼', kind: '준비',
+    say: '아무것도 없는 Si 웨이퍼에서 시작함. 오른쪽 띠는 칩 바깥(스크라이브).',
+    why: { aim: '공정 출발점 확인.', reason: '모든 막은 이 Si 결정 위에 차례로 쌓임.', risk: '웨이퍼 결함·오염은 이후 모든 층에 영향.' },
+    notes: ['이번 범위: 틀 만들기까지. 다음 회차: 틀 비우고 진짜로 채우기.', '오른쪽 띠는 칩 바깥 스크라이브 라인. 정렬 키가 여기 생김.'],
+    tem: 'Si 결정만 보임.' },
+
+  { key: 'ZL', module: 'ZL', title: 'ZL: 정렬 키 만들기', kind: '패터닝·식각',
+    say: '첫 층(제로 레벨)에 십자 정렬 키를 팜. 이후 모든 마스크가 이 키 기준으로 정렬됨.',
+    why: { aim: '모든 층이 맞춰 찍힐 기준점 만들기.', reason: '노광기는 웨이퍼 위 표시를 읽어 위치를 맞춤. 첫 층엔 기준이 없으므로 키부터 만듦.', risk: '키 형상 이상 → 이후 모든 층 오버레이가 같이 틀어짐.' },
+    notes: ['ZL = Zero Level. 노광기가 읽는 기준 표시.', '실제로는 칩 바깥 스크라이브 라인에 있음.'],
+    tem: '스크라이브 쪽 Si에 파인 홈. 소자 영역은 그대로.' },
+
+  { key: 'WELL', module: 'ZL', title: 'Well 만들기 (이온주입)', kind: '이온주입',
+    say: 'NMOS 자리는 P-well, PMOS 자리는 N-well로 도핑함.',
+    why: { aim: 'N/P 트랜지스터가 놓일 바탕 도핑 형성.', reason: 'NMOS는 P형 바탕, PMOS는 N형 바탕 위에서 동작. 반대 도핑으로 서로 분리됨.', risk: '농도·깊이 이상 → 누설, Vt 이상, 래치업.' },
+    notes: ['포토레지스트로 한쪽을 가리고 주입, 반대쪽도 한 번 더. 이후 열처리로 활성화.', '색은 설명용. TEM(HAADF)으로는 도핑이 안 보임 → Space, T로 직접 확인시키면 좋음.'],
+    tem: '도핑 차이는 TEM 대비로 거의 안 보임. 그냥 Si.' },
+
+
+  { key: 'DNW', module: 'ZL', title: 'Deep N-well 주입', kind: '이온주입',
+    say: 'P-well 아래에 N형 층을 깊게 주입해 P-well을 p형 기판과 분리함.',
+    why: { aim: 'P-well을 기판에서 전기적으로 고립(isolation).', reason: '웨이퍼 자체가 p형이라 P-well이 기판과 그대로 이어짐. 아래를 N형으로 막아야 기판 노이즈·누설이 소자로 안 들어옴.', risk: '깊이·농도 이상 → 분리 불량, 기판 누설·노이즈, 래치업 마진↓.' },
+    notes: ['웨이퍼는 기본이 p형. 그래서 P-well 밑을 N으로 한 번 더 감싸 고립시킴.', 'TEM으로는 안 보임. 전기 특성으로 확인.'],
+    tem: '보이는 변화 없음(도핑).' },
+
+  { key: 'ANNEAL', module: 'ZL', title: '어닐 (활성화 열처리)', kind: '열처리',
+    say: '주입 후 열처리. 주입한 원자를 활성화하고 깨진 결정을 회복함.',
+    why: { aim: '도펀트 활성화, 주입 손상 회복, 분포 조정.', reason: '주입 직후 원자는 격자 사이에 박혀 전기적으로 거의 비활성이고, 표면 결정은 깨져 있음. 이 위에 바로 epi를 키우면 결함이 그대로 올라감.', risk: '부족 → 고저항·누설·잔류 결함(전위 루프). 과다 → 도펀트 퍼짐, 웰 겹침, 분리 마진↓.' },
+    notes: ['화면에서 표면의 보라색 손상층이 사라지는 게 결정 회복.', '짧고 센 열처리로 열 예산(thermal budget)을 관리함.'],
+    tem: '손상층이 사라지고 깨끗한 Si 결정.' },
+  { key: 'SL', module: 'NS', title: 'Si / SiGe 번갈아 쌓기 (epi)', kind: 'epi 성장',
+    say: 'SiGe와 Si를 번갈아 결정으로 성장함. Si 3장이 나중에 채널(sheet)이 됨.',
+    why: { aim: '채널 sheet와 sheet 간격을 미리 만들어 둠.', reason: 'SiGe는 나중에 선택적으로 뺄 수 있는 희생층. 격자가 비슷해 결정이 끊기지 않고 이어짐.', risk: '두께 편차 → sheet 두께·간격 편차 → 특성 편차. 결함은 이후 전 층에 영향.' },
+    notes: ['SiGe는 임시 층. 나중에 빼고 그 자리를 게이트가 채움.', '여기서 정한 두께가 끝까지 sheet 두께·간격이 됨.'],
+    tem: 'HAADF에서 밝은 줄(SiGe)과 어두운 줄(Si)이 번갈아 보임.' },
+
+  { key: 'FIN', module: 'NS', title: 'NS 패턴 만들기', kind: '패터닝·식각',
+    say: '하드마스크를 덮고 긴 줄(NS 패턴)만 남기고 식각함. 레이아웃의 NS(active) 모양.',
+    why: { aim: '트랜지스터가 놓일 줄(active) 형성.', reason: '적층막을 원하는 폭의 줄로 잘라야 소자 단위가 생김. 아래 Si(sub-fin)까지 같이 파서 바닥 분리 준비.', risk: '폭 편차·휨·쓰러짐 → 특성 편차.' },
+    notes: ['너무 좁아 여러 번 나눠 패터닝(SADP/SAQP).', '아래 Si 부분 = sub-fin. 웰 도핑을 그대로 가짐.'],
+    tem: 'Y-cut: 기판 위 줄무늬 기둥 두 개, 위에 SiN 하드마스크.' },
+
+
+  { key: 'CIL', module: 'NS', title: 'CIL (측벽 라이너)', kind: '산화·증착',
+    say: 'STI를 채우기 전에 NS 패턴 측벽에 얇은 라이너를 입힘.',
+    why: { aim: '패턴 측벽 보호, 깨끗한 Si–산화막 계면.', reason: 'STI 채우기·열처리 중 Si·SiGe 측벽이 산화·손상되는 걸 막음(SiGe는 Si보다 훨씬 빨리 산화). 계면 결함·전하↓, 위 막이 잘 붙게 함.', risk: '얇음·누락 → 측벽 산화(폭 감소·SiGe 변질), 계면 누설. 너무 두꺼움 → 틈이 좁아져 STI void.' },
+    notes: ['CIL = Clean Interface Liner.'],
+    tem: '패턴 옆면에 얇은 띠.' },
+  { key: 'STIFILL', module: 'NS', title: 'STI 채우기', kind: '증착',
+    say: 'NS 패턴 사이를 산화막으로 채움.',
+    why: { aim: '소자 간 절연막 채우기.', reason: '이웃 active끼리 전기가 통하지 않게 막아야 함.', risk: '좁고 깊은 틈 미충진 → void → 누설, 이후 막 침투.' },
+    notes: ['불량 보기 "STI void"로 바로 보여 주기.'],
+    tem: '패턴 사이가 어두운 산화막으로 차 있음.' },
+
+  { key: 'STICMP', module: 'NS', title: 'STI 평탄화 (CMP)', kind: 'CMP',
+    say: '하드마스크 높이까지 갈아 평평하게 만듦.',
+    why: { aim: '윗면 평탄화.', reason: '울퉁불퉁하면 다음 패터닝 초점·두께가 흔들림. 하드마스크가 연마 멈춤 층 역할.', risk: '과연마 → NS 패턴 손상, 덜 갈면 잔막.' },
+    notes: ['하드마스크 = CMP 멈춤 층.'],
+    tem: '하드마스크 윗면과 산화막 높이가 같음.' },
+
+  { key: 'STIREC', module: 'NS', title: 'STI 낮추기 + 하드마스크 제거', kind: '식각',
+    say: '산화막을 NS 패턴 바닥 높이까지 낮춰 적층부를 드러냄. 하드마스크도 벗김.',
+    why: { aim: '적층부(나중의 채널 영역) 노출.', reason: '게이트가 적층부 전체를 감싸야 하므로 산화막 위로 드러나 있어야 함.', risk: '덜 낮추면 바닥 sheet 가려짐. 너무 낮추면 sub-fin 노출 → 바닥 기생 채널·누설.' },
+    notes: ['다음은 게이트 자리 잡기.'],
+    tem: 'Y-cut: STI 위로 줄무늬 적층부가 솟아 있음.' },
+
+
+  { key: 'OXIDE', module: 'NS', title: '드러난 적층부 산화 (더미 산화막)', kind: '산화',
+    say: '드러난 적층부 표면을 얇게 산화함. 폴리 아래 들어갈 더미 산화막.',
+    why: { aim: '폴리 아래 보호막 형성.', reason: '폴리 식각·폴리 제거 때 아래 적층부가 깎이지 않게 막아 주는 멈춤 층.', risk: '두께 편차 → 이후 제거 불량·sheet 손상. 덜 제거되면 IL·HK 계면 이상.' },
+    notes: ['게이트 자리 바깥은 S/D 파낼 때, 게이트 자리는 폴리 뺄 때 함께 제거됨. spacer 밑에는 남음.'],
+    tem: '적층부 윗면·옆면 얇은 산화막.' },
+  { key: 'POLYDEP', module: 'PC', title: '폴리 덮기', kind: '증착',
+    say: '더미 게이트용 폴리 Si를 전체에 두껍게 덮고 위에 하드마스크를 올림.',
+    why: { aim: '게이트 자리를 잡을 임시 재료 덮기.', reason: '뒤에 S/D epi·열처리 같은 고온 공정이 남아 있어 메탈 게이트를 지금 넣을 수 없음. 폴리로 자리만 확보.', risk: '두께 편차 → 게이트 높이 편차.' },
+    notes: ['폴리 아래 아주 얇은 더미 산화막 있음(그림 생략).', '청중 질문: "왜 메탈을 바로 안 넣나?" → 고온 공정 때문.'],
+    tem: '전체가 폴리로 덮이고 적층부가 안에 묻힘.' },
+
+  { key: 'POLYPAT', module: 'PC', title: '게이트 모양으로 자르기', kind: '패터닝·식각',
+    say: '레이아웃 PC 모양(세로 줄)만 남기고 폴리를 식각함.',
+    why: { aim: '게이트 위치·길이 확정.', reason: 'NS 패턴과 게이트가 만나는 자리마다 트랜지스터가 생김. 게이트 길이(Lg)가 여기서 정해짐.', risk: '바닥 잔류(footing) → epi·메탈 형상 이상. 폭 편차 → Lg 편차.' },
+    notes: ['위에서 보면 NS 패턴과 게이트가 십자로 만남.'],
+    tem: 'X-cut: 폴리 기둥 3개가 적층부 위에 서 있음.' },
+
+  { key: 'SPC', module: 'PC', title: 'gate spacer 입히기', kind: '증착·식각',
+    say: '게이트 양옆에 SiN 벽을 세움.',
+    why: { aim: '게이트와 S/D 사이 간격(절연) 확보.', reason: '이후 S/D epi·CA가 게이트에 너무 붙지 않도록 벽 두께로 거리를 고정.', risk: '얇음·깨짐 → 게이트–S/D, 게이트–CA short.' },
+    notes: ['고르게 덮은 뒤 위아래로만 깎아(이방성 식각) 옆벽만 남김.'],
+    tem: 'X-cut: 폴리 양옆 얇은 SiN 벽.' },
+
+  { key: 'RECESS', module: 'SD', title: 'S/D 자리 파내기 (NS recess)', kind: '식각',
+    say: '게이트·spacer가 없는 곳의 적층부를 바닥까지 파냄. 여기에 S/D가 들어감.',
+    why: { aim: 'S/D epi가 자랄 공간 확보.', reason: 'sheet 끝면을 드러내야 거기서 S/D epi가 결정으로 이어 자람.', risk: '덜 파면 바닥 잔류 → epi 이상 성장·누설. 과하면 sub-fin 손상.' },
+    notes: ['게이트 아래 남은 줄무늬 덩어리 하나 = 트랜지스터 하나.'],
+    tem: 'X-cut: 게이트 아래에만 줄무늬가 남고 양옆은 빔.' },
+
+  { key: 'INDENT', module: 'SD', title: 'SiGe만 옆으로 살짝 파기 (indent)', kind: '선택 식각',
+    say: 'N·P 모두 SiGe만 골라 옆으로 조금 파 들어감. Si sheet는 그대로 둠.',
+    why: { aim: 'S/D 첫 층(L1D·L0)이 들어갈 자리 확보, inner 게이트 길이 조정.', reason: '막기 층(L1D)을 두껍게 넣을수록 나중에 SiGe 빼는 식각과 게이트 금속이 고농도 eSiGe까지 닿기 어려움 → PC–eSiGe short 개선 목적으로 도입.', risk: '덜 파면 L1D 얇음 → 식각 침투·PC–eSiGe short. 과하면 inner 게이트 짧아짐. 층마다 깊이 다르면 sheet별 특성 편차.' },
+    notes: ['Si와 SiGe를 구분해 깎는 선택 식각. 세 층을 같은 깊이로 파는 게 핵심.', '판 홈은 다음 스텝 epi 첫 층(L1D·L0)이 채움.'],
+    tem: 'X-cut 확대: sheet 끝은 튀어나오고 SiGe 끝은 들어가 있음.' },
+
+  { key: 'EPI', module: 'SD', title: 'S/D epi 키우기 (다층)', kind: 'epi 성장',
+    say: 'sheet 끝에서 결정을 여러 층으로 키워 S/D 형성. N: L0→L1→L2, P: L1D→FL2→L2→L3.',
+    why: { aim: '소스/드레인 형성 + 나중 공정에서 S/D를 지킬 막기 층 확보.', reason: 'N은 Si 계열: 전자 이동에 맞고 인·비소로 저항을 낮춤. P는 SiGe 계열: 격자가 커 채널을 눌러 정공 이동↑. 첫 층(L0 undoped Si, L1D 저농도 Ge)은 SiGe 빼는 식각에 잘 안 깎여 막기 층 역할. FL2는 Ge 농도를 서서히 올려 격자 차이로 인한 결함을 막음. L2가 본체, L3는 위 계면용.', risk: '첫 층 얇음 → 식각 침투·게이트 short. 과성장 → merge·터짐(short). 내부 void·결함 → 저항·누설.' },
+    notes: ['실제로는 N, P를 한쪽씩 가리고 따로 키움.', '이 방식은 inner spacer 없이 epi로 indent 홈을 바로 채움. inner spacer는 2회차에 넣음.', 'Space → X-section 확대로 층 구조 보여 주기.'],
+    tem: 'X-cut: 게이트 사이가 층진 epi로 참. P는 Ge 많은 L2가 가장 밝음.' },
+
+  { key: 'ILD', module: 'SD', title: 'ILD0 덮고 평탄화 → 틀 완성', kind: '증착·CMP',
+    say: '게이트 사이를 산화막으로 채우고 폴리 윗면이 드러날 때까지 갊. 틀 완성.',
+    why: { aim: 'S/D를 덮어 보호하고 폴리 머리 노출.', reason: '다음 회차에 폴리만 골라 빼려면 폴리 윗면이 열려 있어야 함. 나머지는 ILD0가 보호.', risk: '좁은 틈 void → 이후 CA 번짐 short. 덜 갈면 폴리 안 열림.' },
+    notes: ['실제로는 ILD0 전에 얇은 SiN(CESL)을 깜(그림 생략).', 'epi는 실제로 결정면 따라 각진 모양(그림은 네모).', '마무리: "폴리와 SiGe는 임시. 다음 회차에 빼냄."'],
+    tem: 'X-cut: 폴리–spacer–ILD0가 같은 높이로 평평함.' },
+
+  /* ════════════ 2회차 ════════════ */
+  { key: 'POLYPULL', module: 'RPG', title: '폴리 빼기', kind: '선택 식각',
+    say: '더미 폴리를 제거함. spacer 사이에 게이트 모양 홈이 생김.',
+    why: { aim: '진짜 게이트 들어갈 자리 비우기.', reason: '고온 공정이 다 끝났으므로 이제 메탈을 넣어도 됨.', risk: '덜 빠지면(잔류) 그 자리에 HK·메탈이 못 들어감 → 게이트 이상.' },
+    notes: ['시작 전 R 키로 1회차 복습.', 'spacer·ILD0는 남기고 폴리만 녹임. 아래 더미 산화막도 같이 제거(spacer 밑은 남음).'],
+    tem: 'X-cut: 게이트 자리가 비고, 홈 바닥에 줄무늬 덩어리가 드러남.' },
+
+  { key: 'RELEASE', module: 'RPG', title: 'SiGe 빼기 (channel release)', kind: '선택 식각',
+    say: 'SiGe만 골라 녹임. Si sheet 3장이 양 끝만 붙잡힌 채 공중에 뜸.',
+    why: { aim: 'sheet 사방을 비워 게이트가 감쌀 공간 만들기.', reason: 'Gate-All-Around = sheet 네 면을 게이트가 감쌈. 홈 끝은 S/D 첫 층(L1D·L0)이 막고 있어 식각이 S/D 본체로 안 들어감.', risk: 'SiGe 잔류 → 그 틈에 게이트 못 들어감. 막기 층 얇으면 eSiGe 깎임. sheet 붙음·깎임.' },
+    notes: ['2회차 하이라이트. Y-cut으로 sheet가 떠 있는 모습.', '질문: "sheet가 왜 안 무너지나?" → 양 끝 S/D epi가 붙잡음.'],
+    tem: 'Y-cut: 밝은 SiGe 줄이 사라지고 Si sheet만 떠 있음.' },
+
+  { key: 'ISP', module: 'RPG', title: 'inner spacer 넣기 (후형성)', kind: '증착·식각',
+    say: 'SiGe가 빠진 sheet 사이 홈의 S/D 쪽 끝에 절연막을 넣음.',
+    why: { aim: '게이트 금속과 S/D epi 사이 절연벽 형성.', reason: '이 방식은 S/D 단계에서 inner spacer 없이 epi(L1D·L0)로 막아 두고, 홈이 열린 지금 절연막을 넣음. 그다음 IL·HK가 들어감.', risk: '미형성·얇음 → 게이트 누설(Ig↑)·short, 기생 용량↑.' },
+    notes: ['S/D 단계에서 미리 넣는 방식도 있음(회사·세대마다 다름).', 'Space → X-section 확대로 sheet 사이 홈 끝의 작은 막 보여 주기.'],
+    tem: 'X-cut 확대: sheet 사이 홈 양 끝(S/D 쪽)에 작은 절연막.' },
+  { key: 'ILHK', module: 'RMG', title: 'IL · HK 입히기', kind: '산화·증착(ALD)',
+    say: 'sheet 표면에 얇은 산화막(IL)을 만들고 그 위에 HK를 사방으로 고르게 입힘.',
+    why: { aim: '게이트 절연막 형성.', reason: 'HK는 유전율이 높아 얇게 써도 누설이 적음. IL은 Si–HK 계면 안정화. ALD라 좁은 틈까지 고르게 붙음.', risk: 'HK 끊김·얇아짐 → 게이트 누설. IL 편차 → Vt 편차.' },
+    notes: ['Space → T로 TEM 보기: sheet 둘레 밝은 고리 = HK.', '실제 두께는 수 nm라 전체 화면에선 잘 안 보임. 확대해서 보여 주기.'],
+    tem: 'Y-cut 확대: sheet(Si) → 어두운 IL → 밝은 HK 고리.' },
+
+  { key: 'WFMP', module: 'RMG', title: 'WFM-P 입히기', kind: '증착(ALD)',
+    say: 'PMOS용 일함수 금속을 전체에 입힘. sheet 사이 틈이 꽉 참.',
+    why: { aim: 'PMOS 문턱전압(Vt) 맞추기.', reason: 'Vt는 게이트 금속 일함수로 정해짐. N/P가 필요한 값이 달라, 먼저 전체에 입힌 뒤 N 쪽만 걷어 냄.', risk: '틈 미충진 void, 두께 편차 → Vt 편차.' },
+    notes: ['일함수 금속 = 트랜지스터가 켜지는 전압(Vt)을 정하는 막.'],
+    tem: 'Y-cut: sheet 사이 틈이 금속으로 참.' },
+
+  { key: 'WFMPCUT', module: 'RMG', title: 'N 쪽 WFM-P 걷어내기', kind: '패터닝·식각',
+    say: 'NMOS 쪽만 열어 WFM-P를 제거함. P 쪽은 그대로 둠.',
+    why: { aim: 'N/P 게이트 금속 구분.', reason: 'NMOS에는 다른 일함수 금속이 필요함.', risk: '경계 위치 밀림·덜 걷힘 → 인접 소자 Vt 이상.' },
+    notes: ['N/P 경계가 게이트 한가운데(field)에 생김.'],
+    tem: 'Y-cut: N 쪽 sheet 둘레는 HK까지, P 쪽은 WFM-P까지.' },
+
+  { key: 'WFMN', module: 'RMG', title: 'WFM-N 입히기', kind: '증착(ALD)',
+    say: 'NMOS용 일함수 금속을 전체에 입힘. P 쪽에선 WFM-P 위에 덮임.',
+    why: { aim: 'NMOS Vt 맞추기.', reason: 'N 쪽 sheet 사이 틈은 WFM-N이 채움. P 쪽 위에도 그냥 덮어 공정을 단순화.', risk: '두께·조성 편차 → Vt 편차.' },
+    notes: ['N, P의 sheet 사이를 채운 금속이 서로 다름 → EDS로 보면 성분이 다름.'],
+    tem: 'Y-cut: N과 P의 sheet 사이를 채운 금속이 서로 다름.' },
+
+  { key: 'GFILL', module: 'RMG', title: '게이트 메탈 채우기 · 평탄화', kind: '증착·CMP',
+    say: '남은 홈을 저저항 금속으로 채우고 위를 갊. 진짜 게이트 완성.',
+    why: { aim: '게이트 저항 낮추기.', reason: 'WFM은 저항이 높아 남은 공간을 저저항 금속으로 채워야 신호가 빨리 전달됨.', risk: '좁은 곳 void → 게이트 저항↑, CB가 void에 떨어지면 open.' },
+    notes: ['위에도 금속이 덮이지만 CMP로 제거(그림은 홈 안만).'],
+    tem: 'X-cut: 게이트 자리가 가장 밝은 금속으로 참.' },
+
+  { key: 'CAP', module: 'RMG', title: '게이트 낮추고 cap 덮기', kind: '식각·증착·CMP',
+    say: '게이트 금속을 조금 파내고 그 자리를 SiN 뚜껑(cap)으로 덮음.',
+    why: { aim: '게이트 위 보호막 형성(SAC).', reason: 'CA가 조금 어긋나도 게이트에 닿지 않게 하려는 것. 좁은 피치에서 필수.', risk: 'cap 얇음·깎임 → CA–게이트 short. 리세스 과다 → 게이트 저항↑.' },
+    notes: ['CB는 반대로 이 뚜껑을 뚫고 게이트에 닿아야 함.'],
+    tem: 'X-cut: 게이트 금속 위 회색 SiN 뚜껑.' },
+
+  { key: 'CT', module: 'CTSDB', title: 'CT: 게이트 끊기', kind: '패터닝·식각·증착',
+    say: '왼쪽 게이트 가운데를 끊고 SiN으로 채움. 한 줄 게이트가 N용·P용 두 개가 됨.',
+    why: { aim: '필요한 곳에서 게이트 분리.', reason: '게이트는 긴 줄로 한 번에 만들고, 회로상 따로 써야 하는 곳만 나중에 끊는 게 패턴 품질에 유리.', risk: '덜 파면 미분리(short). 위치 어긋나면 sheet 쪽 게이트 손상.' },
+    notes: ['CT는 레이아웃에서 가로(X)로 놓여 세로 게이트를 끊음.', '폴리 단계에서 끊기도 함(세대·회사마다 다름).'],
+    tem: 'Y-cut(X=-30): 게이트 금속이 가운데서 끊기고 SiN이 채워짐.' },
+
+  { key: 'SDB', module: 'CTSDB', title: 'SDB: active 끊기', kind: '패터닝·식각·증착',
+    say: '오른쪽 게이트 자리를 깊게 파서 sheet·sub-fin까지 끊고 절연막으로 채움. 옆 셀과 분리.',
+    why: { aim: '이웃 셀 간 active 분리.', reason: 'NS 패턴도 긴 줄로 만들기 때문에 셀 경계에서 끊어야 함. 게이트 한 개 폭만 써서 면적 절약(single).', risk: '덜 파면 옆 셀과 누설. 과하면 인접 epi 손상.' },
+    notes: ['SDB는 세로(Y)로 놓여 가로 active를 끊음. CT와 90° 반대.'],
+    tem: 'X-cut: 오른쪽 게이트 자리가 절연막 기둥, 그 아래 sub-fin까지 끊김.' },
+
+  { key: 'ILD1', module: 'MOL', title: 'ILD 덮기', kind: '증착',
+    say: '게이트 위를 절연막으로 한 번 더 덮음. 이 안에 컨택이 들어감.',
+    why: { aim: '컨택 층 절연막 형성.', reason: '여기부터 MOL(트랜지스터와 배선을 잇는 단계). 컨택끼리 절연 필요.', risk: 'void, 두께 편차 → 컨택 깊이 편차.' },
+    notes: ['절연막이 쌓여 뿌옇게 보이면 "절연막 숨기기".'],
+    tem: 'X-cut: cap 위로 산화막 한 층 더.' },
+
+  { key: 'CAHOLE', module: 'MOL', title: 'CA 구멍 뚫기', kind: '패터닝·식각',
+    say: 'S/D epi 위에 컨택 구멍을 epi 꼭대기까지 뚫음.',
+    why: { aim: 'S/D에 닿을 통로 만들기.', reason: '게이트 사이 좁은 곳이라 cap·spacer가 벽 역할을 하며 위치를 잡아 줌(SAC).', risk: '덜 뚫림 → CA open. 옆으로 번짐 → 게이트 short.' },
+    notes: [],
+    tem: 'X-cut: 게이트 사이에 epi까지 내려간 빈 구멍.' },
+
+  { key: 'CAFILL', module: 'MOL', title: '실리사이드 + CA 채우기', kind: '증착·열처리·CMP',
+    say: '구멍 바닥 epi 위에 실리사이드를 만들고 금속으로 채워 CA 형성.',
+    why: { aim: 'S/D와 배선을 낮은 저항으로 연결.', reason: '금속과 Si가 바로 닿으면 저항이 큼. 실리사이드가 그 사이 저항을 낮춤.', risk: '실리사이드 미형성 → 고저항. 바닥 void → open. 오정렬 → 게이트 short.' },
+    notes: ['라이너(Ti/TiN)는 그림 생략.', '왼쪽 CA는 N·P epi를 한 번에 잡음(공유 컨택).'],
+    tem: 'X-cut: epi 위 얇은 실리사이드 띠, 그 위 밝은 금속 기둥.' },
+
+  { key: 'CB', module: 'MOL', title: 'CB 만들기', kind: '패터닝·식각·증착',
+    say: '게이트 위 cap을 뚫고 게이트 금속에 닿는 CB를 만듦.',
+    why: { aim: '게이트에 신호 넣을 컨택 만들기.', reason: '게이트도 배선과 연결돼야 함. CT로 끊긴 게이트는 각각 따로 CB가 붙음.', risk: '미착지 → open. CA와 가까우면 short.' },
+    notes: ['CT로 끊은 이유가 여기서 드러남.'],
+    tem: 'Y-cut: 게이트 끝 쪽에서 cap을 뚫고 내려간 금속 기둥.' },
+
+  { key: 'VA', module: 'MOL', title: '절연막 덮고 VA 만들기', kind: '증착·식각·채움',
+    say: '절연막을 한 층 더 올리고 CA·CB 위에 짧은 기둥(VA)을 세움.',
+    why: { aim: '컨택과 첫 배선(M0) 연결.', reason: '컨택 높이와 배선 높이 사이를 잇는 연결 고리 필요.', risk: '오정렬·바닥 미개구 → open·고저항.' },
+    notes: [],
+    tem: 'X-cut: CA 위 작은 기둥 하나 더.' },
+
+  { key: 'M0', module: 'BEOL', title: 'M0: 첫 배선', kind: '증착·식각·채움·CMP',
+    say: '저유전막을 깔고 홈을 파서 금속을 채워 첫 배선(M0)을 만듦. 가로(X) 방향.',
+    why: { aim: '트랜지스터 단자를 회로로 연결.', reason: '홈을 먼저 파고 금속을 채운 뒤 갈아 내는 방식(다마신). 미세 금속선은 식각으로 만들기 어려움.', risk: 'bridge(short), 끊김(open), void.' },
+    notes: [],
+    tem: 'Y-cut: 맨 위에 배선 단면이 줄지어 보임.' },
+
+  { key: 'M1', module: 'BEOL', title: '위로 반복: V0 · M1', kind: '반복',
+    say: 'via와 배선을 방향을 바꿔 가며 계속 쌓음. M1은 세로(Y) 방향.',
+    why: { aim: '더 먼 곳까지 신호·전원 연결.', reason: '층마다 방향을 바꿔야 교차 배선이 가능. 위로 갈수록 굵고 성김.', risk: '층간 오정렬 → via open, 배선 bridge.' },
+    notes: ['가운데 M1이 N·P의 S/D를 묶음 → 인버터 출력 자리.', '실제 칩은 10층 넘게 올라감.', '마무리: "임시로 틀 만들고 → 비우고 진짜로 채우고 → 끊고 → 연결."'],
+    tem: '위로 갈수록 배선이 굵고 성김.' },
+];
+
+/* ── 불량 (오른쪽 "불량 보기") ─────────────────────────
+   code : 짧은 코드 (모듈 + 번호). 화면에 이름 앞에 붙음.
+   name : 기본 이름. 팀 명칭은 이 파일이 아니라 폴더 맨 위 defect_names.js에서 바꿀 것.
+   group: 묶음 (미제거 · 손실 · 미충진 · 접촉·정렬 · 변질) / elec: 전기 영향 태그
+   how  : 설명 (마우스 올리면 보임)
+   id, step, view 는 형상과 연결돼 있으니 바꾸지 말 것. */
+const D_ = (id, step, cut, pos, code, group, elec, name, how) => ({ id, step, view: { cut, pos }, code, group, elec, name, type: group, how });
+window.DEFECTS = [
+  D_('sti_void',     'STIFILL',  'Y', -5,  'STI1', '미충진',   '누설', 'STI void',                    '좁은 틈 미충진으로 산화막 안 빈 공간. 위 막이 새어 들면 누설.'),
+  D_('poly_foot',    'POLYPAT',  'Y', 8,   'PC1',  '미제거',   '형상', '폴리 바닥 잔류',              '게이트 바닥 모서리 폴리 덜 깎임. 이후 메탈 게이트 형상 틀어짐, epi 막힘.'),
+  D_('recess_short', 'RECESS', 'X', 11,  'SD1',  '미제거',   '누설', 'S/D 덜 파임 — 바닥',          'S/D 자리 바닥에 적층부 잔류. epi 이상 성장, SiGe 잔류 누설.'),
+  D_('sd_side',      'RECESS', 'X', 11,  'SD2',  '미제거',   '누설', 'S/D 덜 파임 — spacer 옆',     'spacer 바로 옆에 적층부가 기둥처럼 남음.'),
+  D_('sd_edge',      'RECESS', 'Y', 15,  'SD3',  '미제거',   '누설', 'S/D 덜 파임 — active 가장자리', 'active 가장자리(Y 끝)를 따라 적층부가 남음.'),
+  D_('sd_top',       'RECESS', 'X', 11,  'SD4',  '미제거',   '누설', 'S/D 덜 파임 — 위쪽만 남음',   '아래는 파였는데 위쪽 층이 남음.'),
+  D_('indent_short', 'INDENT', 'X', 11, 'SD12', '미제거',   '쇼트', 'indent 부족',                  'SiGe가 덜 파여 L1D가 들어갈 자리가 좁음 → L1D 얇아짐 → 이후 식각 침투·PC–eSiGe short.'),
+  D_('l1d_thin',     'EPI',    'X', 11,  'SD13', '미충진',   '쇼트', 'L1D 얇음 (막기 층 부족)',      '홈 끝에 고농도 L2가 sheet 쪽까지 닿음. SiGe 빼는 식각에 그대로 깎일 위험.'),
+  D_('epi_merge',    'EPI', 'Y', 15,  'SD6',  '접촉·정렬', '쇼트', 'epi merge (N–P 붙음)',        '이웃 active epi가 커져 붙음. 대표적 S/D short.'),
+  D_('esige_burst',  'EPI', 'X', 11,  'SD7',  '접촉·정렬', '쇼트', 'P epi 과성장',                'P epi가 위·옆으로 부풀어 오름. 게이트·CA와 short, merge 유발.'),
+  D_('esd_burst',    'EPI', 'X', -11, 'SD8',  '접촉·정렬', '쇼트', 'N epi 과성장',                'N epi 과성장. 증상은 P와 같음.'),
+  D_('epi_void',     'EPI', 'X', 11,  'SD9',  '미충진',   '오픈', 'epi 내부 void',               'epi 안 빈 공간. S/D 저항↑, CA가 void로 떨어지면 open.'),
+  D_('esige_less',   'EPI', 'X', 11,  'SD10', '미충진',   '오픈', 'P epi 덜 자람',               'epi가 목표 높이까지 못 자람. 저항↑, CA 깊이 맞지 않음.'),
+  D_('ild_void',     'ILD', 'X', 0,   'SD11', '미충진',   '쇼트', 'ILD0 void',                   '게이트 사이 좁은 틈 void. CA 금속이 번지면 이웃 CA와 short.'),
+  D_('poly_res',     'POLYPULL', 'Y', -4,  'RPG1', '미제거',   '형상', '게이트 홈 폴리 잔류',          '폴리가 홈 바닥 구석에 남음. HK·메탈 미충진 → 게이트 이상.'),
+  D_('sige_res',     'RELEASE', 'Y', 0,   'RPG2', '미제거',   '특성', 'SiGe 잔류',                   'sheet 사이 SiGe 덜 녹음. 그 틈에 게이트 못 들어감.'),
+  D_('sheet_stick',  'RELEASE', 'Y', 0,   'RPG3', '접촉·정렬', '특성', 'sheet 붙음',                  '세정·건조 중 sheet끼리 달라붙음. 사이에 게이트 못 들어감.'),
+  D_('sheet_break',  'RELEASE', 'X', 11,  'RPG4', '손실',     '오픈', 'sheet 깎임',                  'SiGe 빼는 식각에 sheet 일부가 같이 깎임. 채널 전류 경로 끊김.'),
+  D_('esige_attack', 'RELEASE', 'X', 11,  'RPG5', '손실',     '쇼트', 'eSiGe 깎임 (식각 침투)',      'L1D(막기 층)가 얇은 곳으로 SiGe 빼는 식각이 들어가 고농도 L2까지 파냄. 이후 게이트 금속이 그 자리로 들어가 PC–eSiGe short.'),
+  D_('isp_miss',     'ISP', 'X', 11,  'SD5',  '미충진',   '쇼트', 'inner spacer 미형성',         'sheet 사이 홈 끝 하나에 inner spacer가 안 들어감. 이후 게이트 금속이 S/D epi에 바로 닿음 → Ig↑, short.'),
+  D_('hk_break',     'ILHK', 'Y', 0,   'MG1',  '손실',     '누설', 'HK 손실',                     'sheet 둘레 HK 일부 없음. 게이트–채널 누설.'),
+  D_('wfm_shift',    'WFMPCUT', 'Y', 0,   'MG2',  '미제거',   '특성', 'N 쪽 WFM-P 덜 걷힘',          'N 쪽에 WFM-P가 남음. 인접 NMOS Vt 이상.'),
+  D_('wfmp_loss',    'WFMPCUT', 'Y', 0,   'MG3',  '손실',     '특성', 'P 쪽 WFM-P 손실',             'N 쪽 걷어낼 때 P 쪽 WFM-P까지 깎임. PMOS Vt 이상.'),
+  D_('wfmn_void',    'WFMN', 'Y', 0,   'MG4',  '미충진',   '특성', 'WFM-N 미충진',                'N 쪽 sheet 사이를 WFM-N이 다 못 채움.'),
+  D_('wfmn_miss',    'GFILL', 'Y', 0,   'MG5',  '미충진',   '특성', 'WFM-N 누락',                  'N 쪽 sheet 사이에 WFM-N 대신 fill 금속이 들어감. NMOS Vt 이상.'),
+  D_('gate_void',    'GFILL', 'X', 11,  'MG6',  '미충진',   '오픈', '게이트 메탈 void',            '좁은 게이트 홈 미충진. 게이트 저항↑, CB가 떨어지면 open.'),
+  D_('gate_epi',     'GFILL', 'X', 11,  'MG7',  '접촉·정렬', '쇼트', '게이트–S/D epi short',        'inner spacer 빈 곳으로 게이트 금속이 epi에 닿음.'),
+  D_('gate_residue', 'GFILL', 'X', 0,   'MG8',  '미제거',   '쇼트', '게이트 CMP 후 윗면 잔류',      '게이트 CMP 후 표면에 막이 남음. 게이트끼리 이어질 수 있음.'),
+  D_('gate_overrecess', 'CAP', 'X', 11, 'MG9', '손실',    '오픈', '게이트 과리세스',              '게이트를 너무 깊이 파서 금속이 얇음. 저항↑, CB 미착지 위험.'),
+  D_('gate_loss',    'CAP', 'X', 11,  'MG10', '손실',     '오픈', '게이트 금속 손실',            '게이트 금속 일부가 깎여 나감. 저항↑.'),
+  D_('ct_bridge',    'CT', 'Y', -30, 'CT1',  '미제거',   '쇼트', 'CT 미분리',                   'CT 바닥에 게이트 금속 잔류. 끊겨야 할 게이트가 붙어 있음.'),
+  D_('ct_oxid',      'CT', 'Y', -30, 'CT2',  '변질',     '오픈', 'CT 옆 게이트 산화',            'CT 식각 후 드러난 게이트 금속 옆면이 산화. 저항↑.'),
+  D_('ct_erode',     'CT', 'Y', -30, 'CT3',  '손실',     '오픈', 'CT 옆 게이트 깎임',            'CT 식각이 옆으로 번져 게이트 금속이 파임.'),
+  D_('ct_epi',       'CT', 'X', -7,  'CT4',  '손실',     '누설', 'CT 식각 N epi 손상',           'CT 식각이 옆 N epi까지 파고듦.'),
+  D_('sdb_shallow',  'SDB', 'X', 11,  'SDB1', '미제거',   '누설', 'SDB 깊이 부족',               'SDB가 sub-fin을 다 못 끊음. 옆 셀과 바닥으로 누설.'),
+  D_('sil_gate',     'CAFILL', 'X', 11,  'CA1',  '접촉·정렬', '쇼트', '실리사이드–게이트 short',      '실리사이드가 spacer 아래로 번져 게이트에 닿음.'),
+  D_('ti_diff',      'CAFILL', 'X', 11,  'CA2',  '변질',     '누설', 'Ti 확산',                     '라이너 Ti가 epi 속으로 퍼짐. 누설.'),
+  D_('ti_res',       'CAFILL', 'Y', 15,  'CA3',  '미제거',   '쇼트', 'CA CMP 후 금속 잔류',          'CA 사이 윗면에 금속이 남아 이웃 CA가 이어짐.'),
+  D_('ca_liner',     'CAFILL', 'X', 11,  'CA4',  '손실',     '오픈', 'CA 라이너 손상',              'CA 옆벽 라이너가 깎여 틈이 생김. 저항↑.'),
+  D_('ca_short',     'CAFILL', 'Y', 15,  'CA5',  '미제거',   '쇼트', 'CA 미분리',                   '이웃 CA가 갈라지지 않고 이어짐.'),
+  D_('ca_open',      'CAFILL', 'X', 11,  'CA6',  '미충진',   '오픈', 'CA 내부 void (배리어 부족)',   '배리어가 얇아 금속이 다 못 채움. 저항↑·open.'),
+  D_('ca_gate',      'CAFILL', 'X', 11,  'CA7',  '접촉·정렬', '쇼트', 'CA–게이트 short',              'CA가 게이트 쪽으로 어긋나고 cap이 깎여 게이트 금속에 닿음.'),
+  D_('cb_open',      'CB', 'Y', 0,   'CB1',  '미제거',   '오픈', 'CB 미착지',                   'CB 바닥이 게이트 금속까지 못 내려감.'),
+  D_('cb_blow',      'CB', 'Y', -5,  'CB2',  '접촉·정렬', '쇼트', 'CB 바닥 번짐',                 'CB 바닥이 게이트 옆으로 터져 나감. spacer·S/D 쪽 short 위험.'),
+  D_('cb_ca',        'CB', 'Y', 6,   'CB3',  '접촉·정렬', '쇼트', 'CB–CA short',                 'CB와 이웃 CA가 이어짐.'),
+  D_('va_unland',    'VA', 'X', 11,  'MX1',  '접촉·정렬', '오픈', 'via 미착지',                  'via가 아래 CA에서 벗어나 걸침. 접촉 면적↓, open.'),
+  D_('imd_void',     'M0', 'Y', 16,  'MX2',  '미충진',   '쇼트', '배선 사이 절연막 void',        '배선 사이 절연막 안 빈 공간. 금속이 번지면 short.'),
+  D_('m0_bridge',    'M0', 'Y', 16,  'MX3',  '접촉·정렬', '쇼트', '배선 붙음',                   '이웃 배선이 이어짐.'),
+  D_('m0_open',      'M0', 'X', 0,   'MX4',  '손실',     '오픈', '배선 끊김',                   '배선 일부 끊김·void.'),
+];
+
+</script><script>/* ── js/process.js ── */
+/* 공정 스텝별 형상 만들기 + 단면 계산.
+   좌표: X = 채널 방향(가로), Y = 게이트 방향(세로), Z = 높이. 레이아웃을 위에서 본 기준.
+   모든 형상은 축에 나란한 박스이고, 박스마다 "생기는 스텝(from)"과 "없어지는 스텝(to)"을 가짐. */
+(function () {
+  const D = window.DIM, M = window.MATERIALS;
+  // 스텝 번호: process_data.js STEPS의 key로 찾음
+  const S = {};
+  window.STEPS.forEach((st, i) => { if (st.key) S[st.key] = i; });
+  const NEED = ['BARE', 'ZL', 'WELL', 'DNW', 'ANNEAL', 'SL', 'FIN', 'CIL', 'STIFILL', 'STICMP', 'STIREC', 'OXIDE',
+    'POLYDEP', 'POLYPAT', 'SPC', 'RECESS', 'INDENT', 'EPI', 'ILD', 'POLYPULL', 'RELEASE', 'ISP', 'ILHK', 'WFMP',
+    'WFMPCUT', 'WFMN', 'GFILL', 'CAP', 'CT', 'SDB', 'ILD1', 'CAHOLE', 'CAFILL', 'CB', 'VA', 'M0', 'M1'];
+  const missing = NEED.filter(k => !(k in S));
+  if (missing.length) throw new Error('process_data.js STEPS에 key가 없음: ' + missing.join(', '));
+  const NSTEP = window.STEPS.length;
+  const INF = 1e9;
+  const PRIORITY = { ild0: 0, sti: 1, poly: 1, spc: 1, dmg: 3, void: 9 };   // 낮을수록 먼저(아래) 그림. 겹치면 높은 쪽이 보임
+  const prio = m => (m in PRIORITY ? PRIORITY[m] : 2);
+
+  const boxes = [];
+  const alive = (b, k) => b.from <= k && k < b.to;
+  let nid = 0;
+  function add(mat, from, to, x0, x1, y0, y1, z0, z1, extra) {
+    const b = { id: nid++, mat, from, to: to == null ? INF : to, x0, x1, y0, y1, z0, z1 };
+    if (extra) Object.assign(b, extra);
+    boxes.push(b);
+    return b;
+  }
+
+  // 2D 사각형에서 구멍 빼기 (격자로 나눈 뒤 행 단위로 합침)
+  function subtract2D(r, holes) {
+    const xs = new Set([r[0], r[1]]), ys = new Set([r[2], r[3]]);
+    for (const h of holes) { xs.add(h[0]); xs.add(h[1]); ys.add(h[2]); ys.add(h[3]); }
+    const X = [...xs].filter(v => v >= r[0] && v <= r[1]).sort((a, b) => a - b);
+    const Y = [...ys].filter(v => v >= r[2] && v <= r[3]).sort((a, b) => a - b);
+    const out = [];
+    for (let j = 0; j < Y.length - 1; j++) {
+      let run = null;
+      for (let i = 0; i < X.length - 1; i++) {
+        const cx = (X[i] + X[i + 1]) / 2, cy = (Y[j] + Y[j + 1]) / 2;
+        const inHole = holes.some(h => cx > h[0] && cx < h[1] && cy > h[2] && cy < h[3]);
+        if (!inHole) { if (run) run[1] = X[i + 1]; else run = [X[i], X[i + 1], Y[j], Y[j + 1]]; }
+        else if (run) { out.push(run); run = null; }
+      }
+      if (run) out.push(run);
+    }
+    return out;
+  }
+
+  // ── 공용 도구 ──
+  const aliveAt = k => boxes.filter(b => alive(b, k));
+  const hit = (a, r) => a.x0 < r.x1 && r.x0 < a.x1 && a.y0 < r.y1 && r.y0 < a.y1 && a.z0 < r.z1 && r.z0 < a.z1;
+  const R = (x0, x1, y0, y1, z0, z1) => ({ x0, x1, y0, y1, z0, z1 });
+  const grow = (b, t) => R(b.x0 - t, b.x1 + t, b.y0 - t, b.y1 + t, b.z0 - t, b.z1 + t);
+  const inside = (c, b) => c[0] > b.x0 && c[0] < b.x1 && c[1] > b.y0 && c[1] < b.y1 && c[2] > b.z0 && c[2] < b.z1;
+  /** 박스 목록을 X→Y→Z 순으로 이웃끼리 합쳐 개수 줄이기 */
+  function merge(list) {
+    for (const ax of ['x', 'y', 'z']) {
+      const o = { x: ['y', 'z'], y: ['x', 'z'], z: ['x', 'y'] }[ax];
+      list.sort((a, b) => a[o[0] + '0'] - b[o[0] + '0'] || a[o[0] + '1'] - b[o[0] + '1'] || a[o[1] + '0'] - b[o[1] + '0'] || a[o[1] + '1'] - b[o[1] + '1'] || a[ax + '0'] - b[ax + '0']);
+      const out = [];
+      for (const b of list) {
+        const l = out[out.length - 1];
+        if (l && l[o[0] + '0'] === b[o[0] + '0'] && l[o[0] + '1'] === b[o[0] + '1'] && l[o[1] + '0'] === b[o[1] + '0'] && l[o[1] + '1'] === b[o[1] + '1'] && Math.abs(l[ax + '1'] - b[ax + '0']) < 1e-9) l[ax + '1'] = b[ax + '1'];
+        else out.push(Object.assign({}, b));
+      }
+      list = out;
+    }
+    return list;
+  }
+  /** 격자 칸 나누기: region 안에서 keep(칸 중심) 이 참인 칸만 모아 합침 */
+  function cells(region, extraBoxes, keep) {
+    const ax = (k0, k1) => {
+      const v = new Set([region[k0], region[k1]]);
+      for (const b of extraBoxes) for (const x of [b[k0], b[k1]]) if (x > region[k0] && x < region[k1]) v.add(x);
+      return [...v].sort((a, c) => a - c);
+    };
+    const X = ax('x0', 'x1'), Y = ax('y0', 'y1'), Z = ax('z0', 'z1'), out = [];
+    for (let i = 0; i < X.length - 1; i++) for (let j = 0; j < Y.length - 1; j++) for (let k = 0; k < Z.length - 1; k++) {
+      const c = [(X[i] + X[i + 1]) / 2, (Y[j] + Y[j + 1]) / 2, (Z[k] + Z[k + 1]) / 2];
+      if (keep(c)) out.push(R(X[i], X[i + 1], Y[j], Y[j + 1], Z[k], Z[k + 1]));
+    }
+    return merge(out);
+  }
+  /** 스텝 k에서 region 안의 (filt 맞는) 박스를 깎아 냄. 남는 조각은 k부터 다시 생김 */
+  function carve(k, region, filt) {
+    for (const b of aliveAt(k)) {
+      if ((b.from >= k && b.rem !== k) || !hit(b, region) || (filt && !filt(b))) continue;   // 같은 스텝에서 깎고 남은 조각은 다시 깎을 수 있음
+      b.to = k;
+      if (b.rem === k) b.dead = true;        // 같은 스텝에 생겼다 없어진 조각: 그리지 않음
+      for (const r of subtract3D(b, [region])) add(b.mat, k, null, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1, Object.assign({ rem: k, from0: b.from0 != null ? b.from0 : b.from }, b.region ? { region: b.region } : null));
+    }
+  }
+  /** 고르게 입히기(ALD): cavity 안 빈 곳 중, 대상 면에서 t 이내 */
+  function conformal(k, cavity, t, mat, tgFilt) {
+    const near = aliveAt(k).filter(b => hit(b, grow(cavity, t + 0.01)));
+    const tg = near.filter(b => !tgFilt || tgFilt(b)).map(b => grow(b, t));
+    for (const c of cells(cavity, near.concat(tg), p => !near.some(b => inside(p, b)) && tg.some(g => inside(p, g))))
+      add(mat, k, null, c.x0, c.x1, c.y0, c.y1, c.z0, c.z1);
+  }
+  /** cavity 안 빈 곳 전부 채우기 */
+  function fill(k, cavity, mat) {
+    const near = aliveAt(k).filter(b => hit(b, cavity));
+    for (const c of cells(cavity, near, p => !near.some(b => inside(p, b)))) add(mat, k, null, c.x0, c.x1, c.y0, c.y1, c.z0, c.z1);
+  }
+  const addR = (mat, from, to, r, extra) => add(mat, from, to, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1, extra);
+
+  const [X0, X1] = D.X, [Y0, Y1] = D.Y;
+  const G = D.GATES, GH = D.GATE_HALF, SP = D.SPACER;
+  const STR = D.STRIPES;
+  const segsOf = s => s.segs || [[X0, X1]];
+  /** [a,b] 구간을 줄의 이어진 구간과 겹치는 부분들로 나눔 */
+  const clipX = (a, b, s) => segsOf(s).map(([p, q]) => [Math.max(a, p), Math.min(b, q)]).filter(([p, q]) => q > p);
+
+  // ── 기판·스크라이브·ZL 키 ──
+  const [SX0, SX1] = D.SCRIBE_X;      // 오른쪽 칩 바깥
+  add('si_sub', S.BARE, null, SX0, SX1, Y0, Y1, D.Z[0], -4, { region: 'scribe' });
+  add('si_sub', S.BARE, S.ZL, SX0, SX1, Y0, Y1, -4, 0, { region: 'scribe' });
+  for (const r of subtract2D([SX0, SX1, Y0, Y1], D.ZL_KEY))   // 정십자 홈
+    add('si_sub', S.ZL, null, r[0], r[1], r[2], r[3], -4, 0, { region: 'scribe' });
+
+  // ── 기판·웰·Deep N-well·주입 손상 ──
+  add('si_sub', S.BARE, null, X0, X1, Y0, Y1, D.Z[0], D.WELL_Z[0]);
+  add('si_sub', S.BARE, S.WELL, X0, X1, Y0, Y1, D.WELL_Z[0], 0);
+  const wellOf = s => (s.t === 'N' ? 'pwell' : 'nwell');
+  add('pwell', S.WELL, S.FIN, X0, X1, Y0, 0, D.WELL_Z[0], 0);
+  add('nwell', S.WELL, S.FIN, X0, X1, 0, Y1, D.WELL_Z[0], 0);
+  add('dmg', S.WELL, S.ANNEAL, X0, X1, Y0, Y1, D.DMG_Z[0], D.DMG_Z[1]);
+  const dnwR = R(X0, X1, Y0, 0, D.DNW_Z[0], D.DNW_Z[1]);
+  carve(S.DNW, dnwR, b => b.mat === 'si_sub' && b.region !== 'scribe');
+  addR('dnw', S.DNW, null, dnwR);
+  add('pwell', S.FIN, null, X0, X1, Y0, 0, D.WELL_Z[0], D.SUBFIN_Z[0]);
+  add('nwell', S.FIN, null, X0, X1, 0, Y1, D.WELL_Z[0], D.SUBFIN_Z[0]);
+  for (const s of STR) for (const [p, q] of segsOf(s)) add(wellOf(s), S.FIN, null, p, q, s.y0, s.y1, D.SUBFIN_Z[0], 0);
+
+  // ── 적층(SL): 통판 → NS 패턴 → 게이트 아래 덩어리 → SiGe indent ──
+  for (const [m, z0, z1] of D.SL) {
+    add(m, S.SL, S.FIN, X0, X1, Y0, Y1, z0, z1);
+    for (const s of STR) {
+      for (const [p, q] of segsOf(s)) add(m, S.FIN, S.RECESS, p, q, s.y0, s.y1, z0, z1);
+      for (const g of G) {
+        for (const [p, q] of clipX(g - GH - SP, g + GH + SP, s)) {
+          if (m === 'sige') add(m, S.RECESS, S.INDENT, p, q, s.y0, s.y1, z0, z1);
+          else add(m, S.RECESS, null, p, q, s.y0, s.y1, z0, z1);
+        }
+        if (m === 'sige') for (const [p, q] of clipX(g - GH, g + GH, s)) add(m, S.INDENT, null, p, q, s.y0, s.y1, z0, z1);
+      }
+    }
+  }
+  for (const s of STR) for (const [p, q] of segsOf(s)) add('hm', S.FIN, S.STIREC, p, q, s.y0, s.y1, D.HM_Z[0], D.HM_Z[1]);
+
+  // ── CIL: NS 패턴 측벽 라이너 ──
+  const tL = D.T_CIL, zTop = D.HM_Z[1];
+  for (const s of STR) for (const [p, q] of segsOf(s)) {
+    add('cil', S.CIL, null, p, q, s.y0 - tL, s.y0, D.SUBFIN_Z[0], zTop);
+    add('cil', S.CIL, null, p, q, s.y1, s.y1 + tL, D.SUBFIN_Z[0], zTop);
+    if (p > X0) add('cil', S.CIL, null, p - tL, p, s.y0 - tL, s.y1 + tL, D.SUBFIN_Z[0], zTop);
+    if (q < X1) add('cil', S.CIL, null, q, q + tL, s.y0 - tL, s.y1 + tL, D.SUBFIN_Z[0], zTop);
+  }
+
+  // ── STI: 채우기 → CMP → 낮추기 ──
+  const stiTopFill = zTop + 2;
+  for (const [a, b] of D.STI_GAPS) add('sti', S.STIFILL, null, X0, X1, a, b, D.SUBFIN_Z[0], stiTopFill);
+  for (const s of STR) {
+    add('sti', S.STIFILL, null, X0, X1, s.y0 - tL, s.y1 + tL, zTop, stiTopFill);       // 패턴 위
+    const sg = segsOf(s);
+    for (let i = 0; i < sg.length - 1; i++)                                             // 패턴이 끊긴 틈
+      add('sti', S.STIFILL, null, sg[i][1] + tL, sg[i + 1][0] - tL, s.y0 - tL, s.y1 + tL, D.SUBFIN_Z[0], zTop);
+  }
+  carve(S.STICMP, R(X0, X1, Y0, Y1, zTop, stiTopFill), b => b.mat === 'sti');
+  carve(S.STIREC, R(X0, X1, Y0, Y1, D.STI_TOP, zTop), b => b.mat === 'sti' || b.mat === 'cil');
+
+  // ── 드러난 적층부 산화 (더미 산화막) ──
+  const tD = D.T_DOX, slTop = D.HM_Z[0];
+  for (const s of STR) for (const [p, q] of segsOf(s)) {
+    add('dox', S.OXIDE, null, p, q, s.y0, s.y1, slTop, slTop + tD);
+    add('dox', S.OXIDE, null, p, q, s.y0 - tD, s.y0, D.STI_TOP, slTop + tD);
+    add('dox', S.OXIDE, null, p, q, s.y1, s.y1 + tD, D.STI_TOP, slTop + tD);
+    if (p > X0) add('dox', S.OXIDE, null, p - tD, p, s.y0 - tD, s.y1 + tD, D.STI_TOP, slTop + tD);
+    if (q < X1) add('dox', S.OXIDE, null, q, q + tD, s.y0 - tD, s.y1 + tD, D.STI_TOP, slTop + tD);
+  }
+
+  // ── 폴리(더미 게이트)와 하드마스크 ──
+  add('poly', S.POLYDEP, S.POLYPAT, X0, X1, Y0, Y1, D.POLY_Z[0], D.POLY_Z[1]);
+  add('hm', S.POLYDEP, S.POLYPAT, X0, X1, Y0, Y1, D.GHM_Z[0], D.GHM_Z[1]);
+  const [GY0, GY1] = D.GATE_Y;
+  for (const g of G) {
+    add('poly', S.POLYPAT, null, g - GH, g + GH, GY0, GY1, D.POLY_Z[0], D.POLY_Z[1]);
+    add('hm', S.POLYPAT, S.ILD, g - GH, g + GH, GY0, GY1, D.GHM_Z[0], D.GHM_Z[1]);
+    for (const [a, b] of [[g - GH - SP, g - GH], [g + GH, g + GH + SP]]) {
+      add('spc', S.SPC, S.ILD, a, b, GY0, GY1, D.POLY_Z[0], D.GHM_Z[1]);
+      add('spc', S.ILD, null, a, b, GY0, GY1, D.POLY_Z[0], D.POLY_Z[1]);
+    }
+  }
+
+  // ── S/D 구간: 게이트+spacer 사이 ──
+  const edges = [X0];
+  for (const g of G) edges.push(g - GH - SP, g + GH + SP);
+  edges.push(X1);
+  const SD = [];
+  for (let i = 0; i < edges.length; i += 2) SD.push([edges[i], edges[i + 1]]);
+  // S/D 파낼 때 바깥 더미 산화막도 같이 제거
+  for (const [a, b] of SD) carve(S.RECESS, R(a, b, Y0, Y1, D.STI_TOP, slTop + tD), b2 => b2.mat === 'dox');
+
+  // ── S/D epi (다층) ──
+  const gaps = D.SL.filter(l => l[0] === 'sige');
+  const t1 = D.EPI_T1, t2 = D.EPI_T2;
+  const isFace = x => G.some(g => Math.abs(x - (g - GH - SP)) < 1e-9 || Math.abs(x - (g + GH + SP)) < 1e-9);
+  for (const s of STR) {
+    const N = s.t === 'N';
+    const L = N ? ['epi_n0', 'epi_n1', 'epi_n2'] : ['epi_p1d', 'epi_pf', 'epi_p2'];
+    const top = N ? D.EPI_TOP : D.EPI_TOP - 1;
+    for (const [a0, b0] of SD) for (const [a, b] of clipX(a0, b0, s)) {
+      const fa = isFace(a), fb = isFace(b), y0 = s.y0 - 1, y1 = s.y1 + 1;
+      const O = R(a, b, y0, y1, 0, top);
+      const I1 = R(fa ? a + t1 : a, fb ? b - t1 : b, y0, y1, t1, top);
+      const I2 = R(fa ? a + t1 + t2 : a, fb ? b - t1 - t2 : b, y0, y1, t1 + t2, top);
+      for (const r of subtract3D(O, [I1])) addR(L[0], S.EPI, null, r);
+      for (const r of subtract3D(I1, [I2])) addR(L[1], S.EPI, null, r);
+      addR(L[2], S.EPI, null, I2);
+      if (!N) add('epi_p3', S.EPI, null, a, b, y0, y1, top, D.EPI_TOP);
+    }
+    // indent 홈은 첫 층(L0·L1D)이 채움
+    for (const g of G) for (const [, z0, z1] of gaps)
+      for (const [p0, q0] of [[g - GH - SP, g - GH], [g + GH, g + GH + SP]])
+        for (const [p, q] of clipX(p0, q0, s)) add(L[0], S.EPI, null, p, q, s.y0, s.y1, z0, z1);
+  }
+
+  // ── ILD0 ──
+  for (const [a, b] of SD) add('ild0', S.ILD, null, a, b, Y0, Y1, D.STI_TOP, D.POLY_Z[1]);
+  for (const g of G) {
+    add('ild0', S.ILD, null, g - GH - SP, g + GH + SP, Y0, GY0, D.STI_TOP, D.POLY_Z[1]);
+    add('ild0', S.ILD, null, g - GH - SP, g + GH + SP, GY1, Y1, D.STI_TOP, D.POLY_Z[1]);
+  }
+
+  // ══════════════ 2회차 ══════════════
+  const GSTACK = new Set(['il', 'hk', 'wfm_p', 'wfm_n', 'gfill']);
+  const cav = g => R(g - GH, g + GH, GY0, GY1, D.STI_TOP, D.POLY_Z[1]);
+
+  // RPG: 폴리·더미 산화막 빼기 → SiGe 빼기 → inner spacer(후형성)
+  for (const g of G) carve(S.POLYPULL, cav(g), b => b.mat === 'poly' || b.mat === 'dox');
+  for (const g of G) carve(S.RELEASE, cav(g), b => b.mat === 'sige');
+  const tI = D.T_ISP;
+  for (const s of STR) for (const g of G) for (const [, z0, z1] of gaps)
+    for (const [p0, q0] of [[g - GH, g - GH + tI], [g + GH - tI, g + GH]])
+      for (const [p, q] of clipX(p0, q0, s)) add('isp', S.ISP, null, p, q, s.y0, s.y1, z0, z1);
+  // RMG: IL(Si 위만) → HK → WFM-P → N쪽 제거 → WFM-N → fill
+  const isSi = b => b.mat === 'si_ch' || b.mat === 'pwell' || b.mat === 'nwell';
+  for (const g of G) conformal(S.ILHK, cav(g), D.T_IL, 'il', isSi);
+  for (const g of G) conformal(S.ILHK, cav(g), D.T_HK, 'hk');
+  for (const g of G) conformal(S.WFMP, cav(g), D.T_WFMP, 'wfm_p');
+  for (const g of G) carve(S.WFMPCUT, R(g - GH, g + GH, GY0, 0, D.STI_TOP, D.POLY_Z[1]), b => b.mat === 'wfm_p');
+  for (const g of G) conformal(S.WFMN, cav(g), D.T_WFMN, 'wfm_n');
+  for (const g of G) fill(S.GFILL, cav(g), 'gfill');
+  // 게이트 낮추고 cap
+  const [CZ0, CZ1] = D.CAP_Z;
+  for (const g of G) {
+    carve(S.CAP, R(g - GH, g + GH, GY0, GY1, CZ0, CZ1), b => GSTACK.has(b.mat));
+    add('cap', S.CAP, null, g - GH, g + GH, GY0, GY1, CZ0, CZ1);
+  }
+  // CT
+  const ctR = R(D.CT.gate - GH, D.CT.gate + GH, D.CT.y[0], D.CT.y[1], D.STI_TOP, CZ1);
+  carve(S.CT, ctR, b => GSTACK.has(b.mat) || b.mat === 'cap');
+  add('ct', S.CT, null, ctR.x0, ctR.x1, ctR.y0, ctR.y1, ctR.z0, ctR.z1);
+  // SDB: 게이트 자리 전체 + fin 깊이까지
+  const sg = D.SDB_GATE, sdbA = R(sg - GH, sg + GH, GY0, GY1, D.STI_TOP, CZ1);
+  carve(S.SDB, sdbA, b => b.mat !== 'sti' && b.mat !== 'si_sub');
+  add('sdb', S.SDB, null, sdbA.x0, sdbA.x1, sdbA.y0, sdbA.y1, sdbA.z0, sdbA.z1);
+  for (const st of STR) for (const [p, q] of clipX(sg - GH, sg + GH, st)) {
+    const r = R(p, q, st.y0, st.y1, D.SDB_DEPTH, D.STI_TOP);
+    carve(S.SDB, r, b => b.mat === 'pwell' || b.mat === 'nwell');
+    add('sdb', S.SDB, null, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1);
+  }
+  // MOL
+  const [I1, I2] = D.ILD1_Z;
+  add('ild1', S.ILD1, null, X0, X1, Y0, Y1, I1, I2);
+  for (const c of D.CA_LIST) carve(S.CAHOLE, R(c.x0, c.x1, c.y0, c.y1, D.EPI_TOP, I2), b => b.mat === 'ild0' || b.mat === 'ild1');
+  for (const c of D.CA_LIST) {
+    const sil = [];
+    for (const st of STR) {
+      const y0 = Math.max(c.y0, st.y0 - 1), y1 = Math.min(c.y1, st.y1 + 1);
+      if (y1 > y0) for (const [p, q] of clipX(c.x0, c.x1, st)) sil.push(add('sil', S.CAFILL, null, p, q, y0, y1, D.EPI_TOP, D.EPI_TOP + 1));
+    }
+    for (const r of subtract3D(R(c.x0, c.x1, c.y0, c.y1, D.EPI_TOP, D.EPI_TOP + 1), sil)) add('ca', S.CAFILL, null, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1);
+    add('ca', S.CAFILL, null, c.x0, c.x1, c.y0, c.y1, D.EPI_TOP + 1, I2);
+  }
+  for (const c of D.CB_SITES) {
+    const r = R(c.g - 3, c.g + 3, c.y0, c.y1, CZ0, I2);
+    carve(S.CB, r, b => b.mat === 'ild1' || b.mat === 'cap');
+    add('cb', S.CB, null, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1);
+  }
+  // 층 하나 = 절연막 판에서 금속 자리를 뺀 것 + 금속
+  function level(k, z0, z1, diel, metals) {
+    const ms = metals.map(([mat, a, b, c, d]) => add(mat, k, null, a, b, c, d, z0, z1));
+    for (const r of subtract3D(R(X0, X1, Y0, Y1, z0, z1), ms)) add(diel, k, null, r.x0, r.x1, r.y0, r.y1, r.z0, r.z1);
+  }
+  level(S.VA, D.ILD2_Z[0], D.ILD2_Z[1], 'ild1', D.VA_SITES.map(v => ['va', ...v]));
+  level(S.M0, D.M0_Z[0], D.M0_Z[1], 'imd', D.M0_LINES.map(v => ['m0', ...v]));
+  level(S.M1, D.V0_Z[0], D.V0_Z[1], 'imd', D.V0_SITES.map(v => ['v0', ...v]));
+  level(S.M1, D.M1_Z[0], D.M1_Z[1], 'imd', D.M1_LINES.map(v => ['m1', ...v]));
+
+  // ── 처음 생긴 스텝(origin): 깎고 남은 조각은 원래 막이 생긴 스텝을 이어받음 ──
+  {
+    const order = boxes.slice().sort((a, b) => a.from - b.from);
+    for (const b of order) {
+      const g = boxes.find(o => o !== b && o.to === b.from && o.mat === b.mat &&
+        o.x0 <= b.x0 && b.x1 <= o.x1 && o.y0 <= b.y0 && b.y1 <= o.y1 && o.z0 <= b.z0 && b.z1 <= o.z1);
+      b.origin = g ? g.origin : b.from;
+    }
+  }
+
+  // ── 불량 형상 ──
+  const sP = STR.find(s => s.t === 'P');   // 추천 X-cut(Y=11, PMOS)에서 바로 보이게 P 쪽에 둠
+  const stack = (x0, x1, y0, y1, zlo, zhi) => D.SL.filter(l => l[2] > zlo && l[1] < zhi)
+    .map(([m, z0, z1]) => [m, x0, x1, y0, y1, Math.max(z0, zlo), Math.min(z1, zhi)]);
+  const CTg = D.CT.gate;
+  const DEFECT_GEOM = {
+    sti_void: [['void', -20, 10, -1.5, 1.5, -7, -3]],
+    poly_foot: [['poly', 7, 9.5, -6.8, 6.8, -0.5, 1.5]],
+    recess_short: [['sige', -23, -7, sP.y0, sP.y1, 0, 2], ['si_ch', -23, -7, sP.y0, sP.y1, 2, 4]],
+    sd_side: stack(7, 9, sP.y0, sP.y1, 0, 14),
+    sd_edge: stack(7, 23, 13.5, sP.y1, 0, 14),
+    sd_top: stack(9, 21, sP.y0, sP.y1, 9, 14),
+    isp_miss: [['void', 4, 5, sP.y0, sP.y1, 4, 7]],
+    indent_short: [['sige', 5, 6.2, sP.y0, sP.y1, 0, 2], ['sige', 5, 6.2, sP.y0, sP.y1, 4, 7], ['sige', 5, 6.2, sP.y0, sP.y1, 9, 12]],
+    l1d_thin: [['epi_p2', 5.3, 7, sP.y0, sP.y1, 4, 7]],
+    epi_merge: [['epi_p', 9, 21, -7, 7, 8, 15]],
+    esige_burst: [['epi_p', 7, 23, 5, 17, 15, 19.5], ['epi_p', 7, 9.5, 5, 17, 19.5, 23]],
+    esd_burst: [['epi_n', 7, 23, -17, -5, 15, 19.5], ['epi_n', 7, 9.5, -17, -5, 19.5, 23]],
+    epi_void: [['void', 12, 18, 9, 13, 4, 9]],
+    esige_less: [['void', 7, 23, 6, 16, 10, 15]],
+    ild_void: [['void', -17, -13, -20, 20, 16, 21]],
+    poly_res: [['poly', -5, -2.5, 17, 25, -0.5, 2.5]],
+    sige_res: [['sige', -4, 4, sP.y0, sP.y1, 4, 7]],
+    sheet_stick: [['si_ch', -3, 3, sP.y0, sP.y1, 9, 12]],
+    sheet_break: [['void', -1.5, 1.5, sP.y0, sP.y1, 12, 14]],
+    esige_attack: [['void', 5, 9, sP.y0, sP.y1, 4, 7]],
+    hk_break: [['void', -2, 2, 9, 13, 14.4, 14.9]],
+    wfm_shift: [['wfm_p', -4.5, 4.5, -6.5, -1, 0.5, 19]],
+    wfmp_loss: [['void', -3, 3, 8, 14, 4.9, 6.1]],
+    wfmn_void: [['void', -3, 3, -14, -8, 4.9, 6.1]],
+    wfmn_miss: [['gfill', -3, 3, -14, -8, 4.9, 6.1]],
+    gate_void: [['void', -2, 2, 8, 14, 16.8, 19.2]],
+    gate_epi: [['gfill', 4, 6, sP.y0, sP.y1, 4, 7]],
+    gate_residue: [['residue', -7, 7, -20, 20, 24, 24.5]],
+    gate_overrecess: [['cap', -5, 5, -30, 30, 16.5, 20]],
+    gate_loss: [['void', 3.5, 5, 8, 14, 15.5, 20]],
+    ct_bridge: [['gfill', CTg - 5, CTg + 5, D.CT.y[0], D.CT.y[1], -0.5, 3]],
+    ct_oxid: [['gox', CTg - 5, CTg + 5, D.CT.y[0] - 0.6, D.CT.y[0], 0, 20], ['gox', CTg - 5, CTg + 5, D.CT.y[1], D.CT.y[1] + 0.6, 0, 20]],
+    ct_erode: [['void', CTg - 5, CTg + 5, D.CT.y[1], D.CT.y[1] + 1.5, 8, 20]],
+    ct_epi: [['void', -23, -20, -8, -6, 8, 15]],
+    sdb_shallow: [['nwell', 25, 35, sP.y0, sP.y1, -8, -3]],
+    sil_gate: [['sil', 5, 10, sP.y0, sP.y1, 15, 16]],
+    ti_diff: [['ti', 10, 20, sP.y0, sP.y1, 12, 15]],
+    ti_res: [['ti', 10, 20, -6, 6, 30, 30.5]],
+    ca_liner: [['void', 10, 10.7, 6, 16, 16, 30]],
+    ca_short: [['ca', 12, 18, -6, 6, 20, 28]],
+    ca_open: [['void', 13, 17, 9, 13, 20, 24]],
+    ca_gate: [['ca', -10, -3.5, 9, 13, 18.5, 24]],
+    cb_open: [['void', -3, 3, -28, -24, 20, 22.5]],
+    cb_blow: [['cb', -7.5, -3, -28, -24, 17, 21]],
+    cb_ca: [['cb', 1, 12, -24, -15, 22, 30]],
+    va_unland: [['void', 13, 15, 9, 13, 30, 34], ['va', 17, 19, 9, 13, 30, 34]],
+    imd_void: [['void', 14, 18, -6, 6, 35, 37]],
+    m0_bridge: [['m0', 14, 18, -9, 9, 34, 38]],
+    m0_open: [['void', -14, -12, -2, 2, 34, 38]],
+  };
+
+  const defectBoxes = {};
+  for (const d of window.DEFECTS) if (typeof d.step === 'string') {   // 스텝 key → 번호
+    if (!(d.step in S)) throw new Error('불량 ' + d.id + '의 step key가 없음: ' + d.step);
+    d.step = S[d.step];
+  }
+  for (const d of window.DEFECTS) {
+    defectBoxes[d.id] = (DEFECT_GEOM[d.id] || []).map(g =>
+      ({ id: 'D_' + d.id + '_' + (nid++), mat: g[0], from: d.step, to: INF,
+         x0: g[1], x1: g[2], y0: g[3], y1: g[4], z0: g[5], z1: g[6], defect: d.id, origin: d.step }));
+  }
+
+  // ── 조회 함수 ──
+
+  /** 스텝 k의 박스들 (그리는 순서). defects: 켜진 불량 id 집합 */
+  function stateAt(k, defects) {
+    const list = boxes.filter(b => alive(b, k));
+    if (defects) for (const id of defects) for (const b of (defectBoxes[id] || [])) if (alive(b, k)) list.push(b);
+    return sortDraw(list);
+  }
+  function sortDraw(list) {
+    return list.map((b, i) => [b, i]).sort((p, q) => (prio(p[0].mat) - prio(q[0].mat)) || (p[1] - q[1])).map(p => p[0]);
+  }
+  /** 스텝 k에서 새로 생긴 것 / 없어진 것 */
+  const bornAt = k => boxes.filter(b => b.from === k);
+  const goneAt = k => boxes.filter(b => b.to === k);
+  /** 스텝 k에서 처음 등장하는 물질 (이전 스텝에 없던 물질) */
+  function newMaterials(k) {
+    const before = new Set(boxes.filter(b => alive(b, k - 1)).map(b => b.mat));
+    return [...new Set(bornAt(k).map(b => b.mat))].filter(m => !before.has(m));
+  }
+
+  /** 단면: mode 'X'(Y=pos, h=X v=Z) | 'Y'(X=pos, h=Y v=Z) | 'P'(Z=pos, h=X v=Y) */
+  function section(list, mode, pos) {
+    const out = [];
+    for (const b of list) {
+      let r;
+      if (mode === 'X') { if (!(b.y0 <= pos && pos < b.y1)) continue; r = [b.x0, b.x1, b.z0, b.z1]; }
+      else if (mode === 'Y') { if (!(b.x0 <= pos && pos < b.x1)) continue; r = [b.y0, b.y1, b.z0, b.z1]; }
+      else { if (!(b.z0 <= pos && pos < b.z1)) continue; r = [b.x0, b.x1, b.y0, b.y1]; }
+      out.push({ box: b, mat: b.mat, h0: r[0], h1: r[1], v0: r[2], v1: r[3] });
+    }
+    return out;
+  }
+  /** 단면 위 (h,v)에서 보이는 물질 (맨 위에 그려진 것) */
+  function pickRect(rects, h, v) {
+    let solid = null, any = null;
+    for (const r of rects) if (r.h0 <= h && h <= r.h1 && r.v0 <= v && v <= r.v1) {
+      any = r;
+      if ((M[r.mat].op || 1) >= 0.5) solid = r;
+    }
+    return solid || any;
+  }
+  /** 단면 위 한 세로줄(h 고정)에서 아래→위로 보이는 물질 순서. axis 'v'면 세로, 'h'면 가로줄 */
+  function column(rects, h, axis) {
+    const along = axis === 'v';
+    const cover = rects.filter(r => along ? (r.h0 <= h && h < r.h1) : (r.v0 <= h && h < r.v1));
+    const cuts = new Set();
+    for (const r of cover) { cuts.add(along ? r.v0 : r.h0); cuts.add(along ? r.v1 : r.h1); }
+    const C = [...cuts].sort((a, b) => a - b), out = [];
+    for (let i = 0; i < C.length - 1; i++) {
+      const m = (C[i] + C[i + 1]) / 2;
+      let top = null;
+      for (const r of cover) {
+        const lo = along ? r.v0 : r.h0, hi = along ? r.v1 : r.h1;
+        if (lo <= m && m < hi && (M[r.mat].op || 1) >= 0.5) top = r;
+      }
+      if (!top) for (const r of cover) { const lo = along ? r.v0 : r.h0, hi = along ? r.v1 : r.h1; if (lo <= m && m < hi) top = r; }
+      const mat = top ? top.mat : null, from = top ? (top.box.origin != null ? top.box.origin : top.box.from) : null;
+      const last = out[out.length - 1];
+      if (last && last.mat === mat && last.from === from) last.b = C[i + 1];
+      else out.push({ mat, from, a: C[i], b: C[i + 1] });
+    }
+    return out.filter(s => s.mat);
+  }
+
+  /** 3D 박스에서 구멍 박스들 빼기 (격자 분할 후 X 방향으로 합침) */
+  function subtract3D(b, holes) {
+    holes = holes.filter(h => h.x0 < b.x1 && b.x0 < h.x1 && h.y0 < b.y1 && b.y0 < h.y1 && h.z0 < b.z1 && b.z0 < h.z1);
+    if (!holes.length) return [{ x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, z0: b.z0, z1: b.z1 }];
+    const ax = (lo, hi, k0, k1) => [...new Set([lo, hi, ...holes.flatMap(h => [h[k0], h[k1]])])].filter(v => v >= lo && v <= hi).sort((a, c) => a - c);
+    const X = ax(b.x0, b.x1, 'x0', 'x1'), Y = ax(b.y0, b.y1, 'y0', 'y1'), Z = ax(b.z0, b.z1, 'z0', 'z1'), out = [];
+    for (let k = 0; k < Z.length - 1; k++) for (let j = 0; j < Y.length - 1; j++) {
+      let run = null;
+      for (let i = 0; i < X.length - 1; i++) {
+        const cx = (X[i] + X[i + 1]) / 2, cy = (Y[j] + Y[j + 1]) / 2, cz = (Z[k] + Z[k + 1]) / 2;
+        const hole = holes.some(h => cx > h.x0 && cx < h.x1 && cy > h.y0 && cy < h.y1 && cz > h.z0 && cz < h.z1);
+        if (!hole) { if (run) run.x1 = X[i + 1]; else run = { x0: X[i], x1: X[i + 1], y0: Y[j], y1: Y[j + 1], z0: Z[k], z1: Z[k + 1] }; }
+        else if (run) { out.push(run); run = null; }
+      }
+      if (run) out.push(run);
+    }
+    return out;
+  }
+  /** 스텝 k에서 깎여 나간 부분 (없어진 박스 − 같은 자리에 새로 생긴 박스) */
+  function removedAt(k) {
+    const born = bornAt(k), out = [];
+    for (const g of goneAt(k)) for (const r of subtract3D(g, born)) out.push(Object.assign(r, { mat: g.mat, region: g.region }));
+    return out;
+  }
+
+  window.PROC = { subtract3D, removedAt, S, NSTEP, boxes, stateAt, bornAt, goneAt, newMaterials, section, pickRect, column,
+                  defectBoxes, prio, alive, SD_RANGES: SD };
+})();
+
+</script><script>/* ── js/engine.js ── */
+/* 아주 작은 WebGL 3D 엔진 (외부 라이브러리 없음).
+   축에 나란한 박스만 그려요. 자르기(clip), 자른 면(cap), 반투명, 강조, 궤도 카메라, 광선(ray) 계산. */
+(function () {
+  const V = {
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+    mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  };
+  function perspective(fovy, asp, n, f) {
+    const t = 1 / Math.tan(fovy / 2), m = new Float32Array(16);
+    m[0] = t / asp; m[5] = t; m[10] = (f + n) / (n - f); m[11] = -1; m[14] = 2 * f * n / (n - f);
+    return m;
+  }
+  function lookAt(e, c, up) {
+    const z = V.norm(V.sub(e, c)), x = V.norm(V.cross(up, z)), y = V.cross(z, x), m = new Float32Array(16);
+    m[0] = x[0]; m[4] = x[1]; m[8] = x[2]; m[12] = -V.dot(x, e);
+    m[1] = y[0]; m[5] = y[1]; m[9] = y[2]; m[13] = -V.dot(y, e);
+    m[2] = z[0]; m[6] = z[1]; m[10] = z[2]; m[14] = -V.dot(z, e);
+    m[15] = 1;
+    return m;
+  }
+  function mmul(a, b) {
+    const o = new Float32Array(16);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s;
+    }
+    return o;
+  }
+  function inv(m) {
+    const a = m, o = new Float32Array(16);
+    const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4],
+      b03 = a[1] * a[6] - a[2] * a[5], b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6],
+      b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12], b08 = a[8] * a[15] - a[11] * a[12],
+      b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+    let d = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06; d = 1 / d;
+    o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d;
+    o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+    o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d;
+    o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+    o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d;
+    o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+    o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d;
+    o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+    return o;
+  }
+
+  const VS = `attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;attribute float aH;
+uniform mat4 uM;varying vec3 vP;varying vec3 vN;varying vec4 vC;varying float vH;
+void main(){vP=aP;vN=aN;vC=aC;vH=aH;gl_Position=uM*vec4(aP,1.0);}`;
+  const FS = `precision highp float;
+uniform vec4 uClip;uniform float uClipOn;uniform float uFlat;uniform float uTime;uniform float uAlpha;
+varying vec3 vP;varying vec3 vN;varying vec4 vC;varying float vH;
+void main(){
+ if(uClipOn>0.5 && dot(uClip.xyz,vP)+uClip.w<0.0) discard;
+ vec3 c=vC.rgb;
+ if(uFlat<0.5){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;
+  float d1=max(dot(n,normalize(vec3(0.35,-0.6,0.75))),0.0);float d2=max(dot(n,normalize(vec3(-0.6,0.5,0.3))),0.0);
+  c=c*(0.52+0.40*d1+0.16*d2);}
+ if(vH>0.0){c=mix(c,vec3(1.0,0.93,0.35),vH*(0.30+0.22*sin(uTime*5.0)));}
+ gl_FragColor=vec4(c,vC.a*uAlpha);}`;
+
+  // 박스 6면: [법선, 네 꼭짓점 인덱스(0..7, 비트 x|y|z)]
+  const FACES = [[[1, 0, 0], [1, 3, 7, 5]], [[-1, 0, 0], [0, 4, 6, 2]], [[0, 1, 0], [2, 6, 7, 3]],
+                 [[0, -1, 0], [0, 1, 5, 4]], [[0, 0, 1], [4, 5, 7, 6]], [[0, 0, -1], [0, 2, 3, 1]]];
+  const EDGES = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+  const corner = (b, i) => [(i & 1) ? b.x1 : b.x0, (i & 2) ? b.y1 : b.y0, (i & 4) ? b.z1 : b.z0];
+
+  class Engine {
+    constructor(canvas) {
+      this.cv = canvas;
+      const gl = canvas.getContext('webgl', { antialias: true, alpha: true, preserveDrawingBuffer: true });
+      if (!gl) throw new Error('WebGL을 쓸 수 없어요. 크롬이나 엣지 최신판으로 열어 주세요.');
+      this.gl = gl;
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+      gl.useProgram(p);
+      this.p = p;
+      this.loc = {};
+      for (const a of ['aP', 'aN', 'aC', 'aH']) this.loc[a] = gl.getAttribLocation(p, a);
+      for (const u of ['uM', 'uClip', 'uClipOn', 'uFlat', 'uTime', 'uAlpha']) this.loc[u] = gl.getUniformLocation(p, u);
+      this.buf = { solid: this._mk(), solidE: this._mk(), trans: this._mk(), transE: this._mk(), cap: this._mk(), capE: this._mk() };
+      this.cam = { target: [0, 0, 5], theta: -65 * Math.PI / 180, phi: 28 * Math.PI / 180, dist: 175 };
+      this.clip = null;
+      this.items = []; this.caps = [];
+      this.t0 = performance.now();
+      this.dirty = true; this.camAnim = null; this.alwaysAnimate = false;
+      this.onFrame = null;
+      this._controls();
+      const loop = () => { this._frame(); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+    _mk() { return { buf: this.gl.createBuffer(), n: 0, ranges: [] }; }
+
+    /* items: {x0..z1, color:[r,g,b,a], edge:0~1, hl:0~1} */
+    setBoxes(items) { this.items = items; this._buildBoxes(); this.dirty = true; }
+    /* caps: {pts:[[x,y,z]*4], color:[r,g,b,a], edge} */
+    setCaps(caps) { this.caps = caps; this._buildCaps(); this.dirty = true; }
+    /* clip: null | {n:[nx,ny,nz], d} — dot(n,p)+d >= 0 인 쪽만 남김 */
+    setClip(c) { this.clip = c; this.dirty = true; }
+
+    _push(arr, p, n, c, h) { arr.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], c[3], h); }
+    _boxTris(arr, b, c, h) {
+      for (const [n, q] of FACES) {
+        const P = q.map(i => corner(b, i));
+        for (const i of [0, 1, 2, 0, 2, 3]) this._push(arr, P[i], n, c, h);
+      }
+    }
+    _boxLines(arr, b, c) { for (const [i, j] of EDGES) { this._push(arr, corner(b, i), [0, 0, 0], c, 0); this._push(arr, corner(b, j), [0, 0, 0], c, 0); } }
+    _upload(slot, arr) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, slot.buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.DYNAMIC_DRAW); slot.n = arr.length / 11; }
+    _buildBoxes() {
+      const s = [], se = [], t = [], te = [], tr = [];
+      for (const it of this.items) {
+        const a = it.color[3];
+        const ec = [0.08, 0.09, 0.11, (it.edge == null ? 0.3 : it.edge) * Math.min(1, a * 1.5)];
+        if (a >= 0.99) { this._boxTris(s, it, it.color, it.hl || 0); if (ec[3] > 0) this._boxLines(se, it, ec); }
+        else {
+          const start = t.length / 11; this._boxTris(t, it, it.color, it.hl || 0);
+          tr.push({ start, count: 36, c: [(it.x0 + it.x1) / 2, (it.y0 + it.y1) / 2, (it.z0 + it.z1) / 2] });
+          if (ec[3] > 0) this._boxLines(te, it, ec);
+        }
+      }
+      this._upload(this.buf.solid, s); this._upload(this.buf.solidE, se);
+      this._upload(this.buf.trans, t); this._upload(this.buf.transE, te);
+      this.buf.trans.ranges = tr;
+    }
+    _buildCaps() {
+      const c = [], ce = [];
+      for (const k of this.caps) {
+        for (const i of [0, 1, 2, 0, 2, 3]) this._push(c, k.pts[i], [0, 0, 0], k.color, k.hl || 0);
+        const ec = [0.05, 0.05, 0.06, k.edge == null ? 0.55 : k.edge];
+        if (ec[3] > 0) for (let i = 0; i < 4; i++) { this._push(ce, k.pts[i], [0, 0, 0], ec, 0); this._push(ce, k.pts[(i + 1) % 4], [0, 0, 0], ec, 0); }
+      }
+      this._upload(this.buf.cap, c); this._upload(this.buf.capE, ce);
+    }
+
+    eye() {
+      const c = this.cam, cp = Math.cos(c.phi);
+      return [c.target[0] + c.dist * cp * Math.cos(c.theta), c.target[1] + c.dist * cp * Math.sin(c.theta), c.target[2] + c.dist * Math.sin(c.phi)];
+    }
+    matrices() {
+      const w = this.cv.width, h = this.cv.height;
+      const P = perspective(32 * Math.PI / 180, w / Math.max(1, h), 2, 2000);
+      const Vw = lookAt(this.eye(), this.cam.target, [0, 0, 1]);
+      return { P, V: Vw, M: mmul(P, Vw) };
+    }
+    /* 화면 좌표 → 광선 */
+    ray(clientX, clientY) {
+      const r = this.cv.getBoundingClientRect();
+      const x = (clientX - r.left) / r.width * 2 - 1, y = -((clientY - r.top) / r.height * 2 - 1);
+      const I = inv(this.matrices().M);
+      const un = (z) => { const v = [x, y, z, 1], o = [0, 0, 0, 0];
+        for (let i = 0; i < 4; i++) o[i] = I[i] * v[0] + I[4 + i] * v[1] + I[8 + i] * v[2] + I[12 + i] * v[3];
+        return [o[0] / o[3], o[1] / o[3], o[2] / o[3]]; };
+      const a = un(-1), b = un(1);
+      return { o: a, d: V.norm(V.sub(b, a)) };
+    }
+    /* 월드 좌표 → 화면 픽셀 */
+    project(p) {
+      const M = this.matrices().M, v = [p[0], p[1], p[2], 1], o = [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) o[i] = M[i] * v[0] + M[4 + i] * v[1] + M[8 + i] * v[2] + M[12 + i] * v[3];
+      const r = this.cv.getBoundingClientRect();
+      return [(o[0] / o[3] * 0.5 + 0.5) * r.width, (1 - (o[1] / o[3] * 0.5 + 0.5)) * r.height, o[3]];
+    }
+
+    animateCam(to, ms = 600) {
+      const from = JSON.parse(JSON.stringify(this.cam));
+      let dt = to.theta - from.theta; while (dt > Math.PI) dt -= 2 * Math.PI; while (dt < -Math.PI) dt += 2 * Math.PI;
+      this.camAnim = { from, to: Object.assign({}, to, { theta: from.theta + dt }), t0: performance.now(), ms };
+    }
+
+    _controls() {
+      const cv = this.cv;
+      let drag = null;
+      cv.addEventListener('contextmenu', e => e.preventDefault());
+      cv.addEventListener('pointerdown', e => {
+        drag = { x: e.clientX, y: e.clientY, b: e.button, sx: e.clientX, sy: e.clientY, shift: e.shiftKey };
+        cv.setPointerCapture(e.pointerId);
+      });
+      cv.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+        const c = this.cam; this.camAnim = null;
+        if (drag.b === 2 || drag.b === 1 || drag.shift) {
+          const s = c.dist * 0.0016;
+          const right = [-Math.sin(c.theta), Math.cos(c.theta), 0];
+          const up = [-Math.sin(c.phi) * Math.cos(c.theta), -Math.sin(c.phi) * Math.sin(c.theta), Math.cos(c.phi)];
+          c.target = V.add(c.target, V.add(V.mul(right, -dx * s), V.mul(up, dy * s)));
+        } else {
+          c.theta -= dx * 0.008;
+          c.phi = Math.max(-1.45, Math.min(1.55, c.phi + dy * 0.008));
+        }
+        this.dirty = true;
+      });
+      cv.addEventListener('pointerup', e => {
+        if (drag && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4 && drag.b === 0 && this.onClick) this.onClick(e);
+        drag = null;
+      });
+      cv.addEventListener('wheel', e => {
+        e.preventDefault(); this.camAnim = null;
+        this.cam.dist = Math.max(12, Math.min(600, this.cam.dist * Math.exp(e.deltaY * 0.0012)));
+        this.dirty = true;
+      }, { passive: false });
+    }
+
+    _attr(slot) {
+      const gl = this.gl, L = this.loc;
+      gl.bindBuffer(gl.ARRAY_BUFFER, slot.buf);
+      const st = 44;
+      gl.enableVertexAttribArray(L.aP); gl.vertexAttribPointer(L.aP, 3, gl.FLOAT, false, st, 0);
+      gl.enableVertexAttribArray(L.aN); gl.vertexAttribPointer(L.aN, 3, gl.FLOAT, false, st, 12);
+      gl.enableVertexAttribArray(L.aC); gl.vertexAttribPointer(L.aC, 4, gl.FLOAT, false, st, 24);
+      gl.enableVertexAttribArray(L.aH); gl.vertexAttribPointer(L.aH, 1, gl.FLOAT, false, st, 40);
+    }
+    _resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = this.cv.getBoundingClientRect();
+      const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+      if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; this.dirty = true; }
+    }
+    _frame() {
+      this._resize();
+      const now = performance.now();
+      if (this.camAnim) {
+        const a = this.camAnim, t = Math.min(1, (now - a.t0) / a.ms), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const L = (p, q) => p + (q - p) * e;
+        this.cam = { target: [0, 1, 2].map(i => L(a.from.target[i], a.to.target[i])), theta: L(a.from.theta, a.to.theta), phi: L(a.from.phi, a.to.phi), dist: L(a.from.dist, a.to.dist) };
+        if (t >= 1) this.camAnim = null;
+        this.dirty = true;
+      }
+      if (this.onFrame) this.onFrame(now);
+      if (!this.dirty && !this.alwaysAnimate) return;
+      this.dirty = false;
+      const gl = this.gl, L = this.loc;
+      gl.viewport(0, 0, this.cv.width, this.cv.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      const { M } = this.matrices();
+      gl.uniformMatrix4fv(L.uM, false, M);
+      gl.uniform1f(L.uTime, (now - this.t0) / 1000);
+      gl.uniform1f(L.uAlpha, 1);
+      const clipOn = this.clip ? 1 : 0;
+      if (this.clip) gl.uniform4f(L.uClip, this.clip.n[0], this.clip.n[1], this.clip.n[2], this.clip.d);
+      const draw = (slot, mode, flat, clip, first, count) => {
+        if (!slot.n) return; this._attr(slot);
+        gl.uniform1f(L.uFlat, flat); gl.uniform1f(L.uClipOn, clip);
+        gl.drawArrays(mode, first || 0, count == null ? slot.n : count);
+      };
+      // 불투명
+      gl.depthMask(true);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+      draw(this.buf.solid, gl.TRIANGLES, 0, clipOn);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      draw(this.buf.solidE, gl.LINES, 1, clipOn);
+      // 자른 면 (clip 없이, 바로 앞에)
+      if (this.clip) { draw(this.buf.cap, gl.TRIANGLES, 1, 0); draw(this.buf.capE, gl.LINES, 1, 0); }
+      // 반투명: 먼 것부터
+      const tr = this.buf.trans;
+      if (tr.n) {
+        const e = this.eye();
+        const order = tr.ranges.slice().sort((a, b) => V.dot(V.sub(b.c, e), V.sub(b.c, e)) - V.dot(V.sub(a.c, e), V.sub(a.c, e)));
+        gl.depthMask(false);
+        this._attr(tr); gl.uniform1f(L.uFlat, 0); gl.uniform1f(L.uClipOn, clipOn);
+        for (const r of order) gl.drawArrays(gl.TRIANGLES, r.start, r.count);
+        draw(this.buf.transE, gl.LINES, 1, clipOn);
+        gl.depthMask(true);
+      }
+    }
+  }
+  window.Engine = Engine;
+  window.V3 = V;
+})();
+
+</script><script>/* ── js/app.js ── */
+/* 발표 화면: 스텝 진행, 자르기, 상세 보기(단면), 불량 보기, 발표자 노트, 북마크 */
+(function () {
+  const M = window.MATERIALS, STEPS = window.STEPS, MODS = window.MODULES, DEF = window.DEFECTS, D = window.DIM;
+  const P = window.PROC, S = P.S;
+  const $ = id => document.getElementById(id);
+  const deg = Math.PI / 180;
+  // 팀 명칭 덮어쓰기 (defect_names.js)
+  // 빈칸('')이면 그 불량은 목록에서 숨김, 줄이 없으면 기본 이름 그대로
+  const DN = window.DEFECT_NAMES || {};
+  for (let i = DEF.length - 1; i >= 0; i--) {
+    const v = DN[DEF[i].code];
+    if (typeof v === 'string' && v.trim() === '') DEF.splice(i, 1);
+    else if (v) DEF[i].name = v;
+  }
+  window.addEventListener('error', e => { const el = $('err'); el.style.display = 'flex'; el.textContent = '오류: ' + e.message; });
+
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+  const css = (c, a) => `rgba(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)},${a == null ? 1 : a})`;
+  const opOf = m => (M[m].op == null ? 1 : M[m].op);
+
+  // ── 상태 ──
+  const st = {
+    step: 0, cut: '', pos: { X: 11, Y: 0, P: 8 }, hidden: new Set(), defects: new Set(),
+    sel: null, anim: null, detail: false, cmp: false, tem: 0, ruler: false,
+  };
+  const CUTR = { X: [D.Y[0], D.Y[1] - 0.5], Y: [D.X[0], D.X[1] - 0.5], P: [D.Z[0], D.Z[1] - 0.5] };
+  const CAMS = {
+    iso: { target: [6, 0, 4], theta: -65 * deg, phi: 28 * deg, dist: 185 },
+    front: { target: [0, 0, 6], theta: -90 * deg, phi: 4 * deg, dist: 165 },
+    side: { target: [0, 0, 6], theta: 0, phi: 4 * deg, dist: 140 },
+    top: { target: [0, -6, 0], theta: -90 * deg, phi: 89 * deg, dist: 210 },
+    zoomX: { target: [6, 11, 7], theta: -90 * deg, phi: 3 * deg, dist: 105 },
+    zoomY: { target: [0, 0, 4], theta: 0, phi: 4 * deg, dist: 88 },
+    zlKey: { target: [59, 0, -2], theta: -60 * deg, phi: 50 * deg, dist: 80 },
+    zoomYP: { target: [0, 11, 8], theta: 0, phi: 3 * deg, dist: 58 },
+    beol: { target: [0, 0, 16], theta: -58 * deg, phi: 34 * deg, dist: 205 },
+  };
+  const modOf = k => STEPS[k].module;
+  const modIdx = id => MODS.findIndex(m => m.id === id);
+
+  let E;
+  try { E = new window.Engine($('cv')); }
+  catch (ex) { $('err').style.display = 'flex'; $('err').textContent = ex.message; return; }
+
+  // ── 표시할 박스 만들기 ──
+  function visibleList(k) {
+    return P.stateAt(k, st.defects).filter(b => !st.hidden.has(b.mat) && ($('oScribe').checked || b.region !== 'scribe'));
+  }
+  function growStyle(k) {
+    // 같은 자리에서 같은 물질이 없어진 것(깎아서 남은 것)은 바로 보이고, 새로 쌓인 것만 자라게
+    const gone = P.goneAt(k);
+    const style = new Map();
+    for (const b of P.bornAt(k)) {
+      const over = gone.some(g => g.mat === b.mat && g.x0 <= b.x0 && b.x1 <= g.x1 && g.y0 <= b.y0 && b.y1 <= g.y1 && g.z0 <= b.z0 && b.z1 <= g.z1);
+      if (over) continue;
+      style.set(b.id, (b.mat === 'pwell' || b.mat === 'nwell') && k === S.WELL ? 'down' : 'up');
+    }
+    return style;
+  }
+  function buildItems(now) {
+    const k = st.step, list = visibleList(k), items = [];
+    let t = 1, grow = null;
+    if (st.anim) { t = Math.min(1, (now - st.anim.t0) / 750); grow = st.anim.grow; }
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const hlOn = $('oHl').checked, dim = $('oDim').checked;
+    const fresh = growCache.k === k ? growCache.m : (growCache = { k, m: growStyle(k) }).m;
+    for (const b of list) {
+      let c = hex(M[b.mat].color), a = opOf(b.mat);
+      if (dim && b.from < k && !b.defect) { c = c.map(v => v * 0.35 + 0.45 * 0.65); }
+      const it = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, z0: b.z0, z1: b.z1, mat: b.mat, box: b, from: b.from };
+      if (grow && grow.has(b.id) && t < 1) {
+        const h = (b.z1 - b.z0) * Math.max(0.02, e);
+        if (grow.get(b.id) === 'down') it.z0 = b.z1 - h; else it.z1 = b.z0 + h;
+      }
+      it.color = [c[0], c[1], c[2], a];
+      it.hl = (hlOn && fresh.has(b.id) && k > 0) ? 0.75 : (st.sel && st.sel === b.mat ? 0.45 : 0);
+      if (b.defect) it.hl = Math.max(it.hl, 0.6);
+      it.edge = a < 0.5 ? 0.25 : 0.32;
+      items.push(it);
+    }
+    if (st.anim && t < 1) {   // 없어지는 것: 서서히 사라짐
+      for (const b of P.goneAt(k)) {
+        if (st.hidden.has(b.mat) || (!$('oScribe').checked && b.region === 'scribe')) continue;
+        const c = hex(M[b.mat].color);
+        items.push({ x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, z0: b.z0, z1: b.z1, mat: b.mat, box: b, fading: true,
+                     color: [c[0], c[1], c[2], opOf(b.mat) * (1 - e) * 0.95], edge: 0.2 * (1 - e) });
+      }
+    }
+    if (hlOn && k > 0 && (!st.anim || t >= 1)) {   // 깎여 나간 자리: 빨간 반투명
+      for (const r of P.removedAt(k)) {
+        if (st.hidden.has(r.mat) || (!$('oScribe').checked && r.region === 'scribe')) continue;
+        items.push(Object.assign(r, { ghost: true, color: [1, 0.33, 0.33, 0.16], edge: 0.9 }));
+      }
+    }
+    if (st.anim && t >= 1) st.anim = null;
+    return items;
+  }
+  function clipOf() {
+    const p = st.pos[st.cut];
+    if (st.cut === 'X') return { n: [0, 1, 0], d: -p };
+    if (st.cut === 'Y') return { n: [-1, 0, 0], d: p };
+    if (st.cut === 'P') return { n: [0, 0, -1], d: p };
+    return null;
+  }
+  function capsOf(items) {
+    if (!st.cut) return [];
+    const pos = st.pos[st.cut], rects = P.section(items.filter(i => !i.fading && !i.ghost), st.cut, pos), caps = [];
+    rects.forEach((r, i) => {
+      const o = 0.02 + i * 0.004, it = r.box;
+      let pts;
+      if (st.cut === 'X') { const y = pos - o; pts = [[r.h0, y, r.v0], [r.h1, y, r.v0], [r.h1, y, r.v1], [r.h0, y, r.v1]]; }
+      else if (st.cut === 'Y') { const x = pos + o; pts = [[x, r.h0, r.v0], [x, r.h1, r.v0], [x, r.h1, r.v1], [x, r.h0, r.v1]]; }
+      else { const z = pos + o; pts = [[r.h0, r.v0, z], [r.h1, r.v0, z], [r.h1, r.v1, z], [r.h0, r.v1, z]]; }
+      caps.push({ pts, color: it.color, hl: it.hl, edge: it.color[3] < 0.5 ? 0.15 : 0.6 });
+    });
+    return caps;
+  }
+  let curItems = [], growCache = { k: -1 };
+  function render3D(now) {
+    curItems = buildItems(now || performance.now());
+    E.setBoxes(curItems);
+    E.setClip(clipOf());
+    E.setCaps(capsOf(curItems));
+    E.alwaysAnimate = curItems.some(i => i.hl > 0);
+  }
+  E.onFrame = now => { if (st.anim) render3D(now); drawAxes(); };
+
+  // ── 3D 클릭·마우스 올리기 ──
+  function clipBox(b) {
+    const c = { x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, z0: b.z0, z1: b.z1 }, p = st.pos[st.cut];
+    if (st.cut === 'X') c.y0 = Math.max(c.y0, p); else if (st.cut === 'Y') c.x1 = Math.min(c.x1, p); else if (st.cut === 'P') c.z1 = Math.min(c.z1, p);
+    return (c.x1 > c.x0 && c.y1 > c.y0 && c.z1 > c.z0) ? c : null;
+  }
+  function hitBox(r, b) {
+    let t0 = -1e9, t1 = 1e9;
+    for (const [o, d, lo, hi] of [[r.o[0], r.d[0], b.x0, b.x1], [r.o[1], r.d[1], b.y0, b.y1], [r.o[2], r.d[2], b.z0, b.z1]]) {
+      if (Math.abs(d) < 1e-9) { if (o < lo || o > hi) return null; continue; }
+      let a = (lo - o) / d, c = (hi - o) / d; if (a > c) [a, c] = [c, a];
+      t0 = Math.max(t0, a); t1 = Math.min(t1, c); if (t0 > t1) return null;
+    }
+    return t1 < 0 ? null : Math.max(t0, 0);
+  }
+  function pick3D(cx, cy) {
+    const r = E.ray(cx, cy); let best = null, bestT = 0, bestOp = null, bestOT = 0;
+    curItems.forEach((it, i) => {
+      if (it.fading || it.ghost) return;
+      const b = clipBox(it); if (!b) return;
+      const t = hitBox(r, b); if (t == null) return;
+      if (it.color[3] >= 0.5) { if (!best || t < bestT - 0.05 || (Math.abs(t - bestT) <= 0.05 && i > best.i)) { best = { it, i }; bestT = t; } }
+      else if (!bestOp || t < bestOT) { bestOp = { it, i }; bestOT = t; }
+    });
+    return best ? best.it : (bestOp ? bestOp.it : null);
+  }
+  E.onClick = e => { const it = pick3D(e.clientX, e.clientY); select(it ? it.mat : null, it ? it.box : null); };
+  let hoverReq = null;
+  $('cv').addEventListener('pointermove', e => {
+    if (e.buttons) { $('tip').style.display = 'none'; return; }
+    if (hoverReq) return;
+    hoverReq = requestAnimationFrame(() => {
+      hoverReq = null;
+      const it = pick3D(e.clientX, e.clientY), tip = $('tip');
+      if (!it) { tip.style.display = 'none'; return; }
+      const r = $('stage').getBoundingClientRect();
+      tip.textContent = M[it.mat].name; tip.style.display = 'block';
+      tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 10) + 'px';
+    });
+  });
+  $('cv').addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+
+  function stepName(k) { return `스텝 ${k} 「${STEPS[k].title}」`; }
+  function matInfoHTML(mat, box) {
+    const m = M[mat];
+    const o = box ? (box.origin != null ? box.origin : box.from) : null;
+    const born = o != null ? `<div style="color:var(--sub);margin-top:3px">${box.defect ? '불량 예시' : stepName(o) + '에서 생김'}</div>` : '';
+    return `<b>${m.name}</b>${born}<div style="margin-top:5px">${m.desc}</div><div class="k">FA 포인트 · ${m.fa}</div>`;
+  }
+  function select(mat, box) {
+    st.sel = mat;
+    $('info').innerHTML = mat ? matInfoHTML(mat, box) : '3D에서 부품 클릭 시 설명 표시.';
+    render3D();
+  }
+
+  // ── 축 표시 ──
+  function drawAxes() {
+    const cv = $('axes'), g = cv.getContext('2d'), c = E.cam;
+    const right = [-Math.sin(c.theta), Math.cos(c.theta), 0];
+    const up = [-Math.sin(c.phi) * Math.cos(c.theta), -Math.sin(c.phi) * Math.sin(c.theta), Math.cos(c.phi)];
+    const key = right.concat(up).map(v => v.toFixed(3)).join();
+    if (key === drawAxes.k) return; drawAxes.k = key;
+    g.clearRect(0, 0, 168, 168);
+    const ax = [[[1, 0, 0], 'X 채널', '#ff6b6b'], [[0, 1, 0], 'Y 게이트', '#4dabf7'], [[0, 0, 1], 'Z', '#51cf66']];
+    for (const [v, l, col] of ax) {
+      const x = 84 + 52 * (v[0] * right[0] + v[1] * right[1] + v[2] * right[2]);
+      const y = 84 - 52 * (v[0] * up[0] + v[1] * up[1] + v[2] * up[2]);
+      g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); g.moveTo(84, 84); g.lineTo(x, y); g.stroke();
+      g.fillStyle = col; g.font = 'bold 20px sans-serif'; g.fillText(l, x + 3, y - 3);
+    }
+  }
+
+  // ── 화면 갱신 ──
+  function cutText(mode, p) {
+    if (mode === 'X') {
+      if (st.step < S.FIN) return `X-cut · Y = ${p}`;
+      const w = (p >= 7 && p < 15) ? 'PMOS active 위' : (p >= -15 && p < -7) ? 'NMOS active 위' : 'field(STI) 위';
+      return `X-cut · Y = ${p} · ${w}`;
+    }
+    if (mode === 'Y') {
+      const g = D.GATES.find(c => Math.abs(p - c) < D.GATE_HALF), sp = D.GATES.find(c => Math.abs(p - c) < D.GATE_HALF + D.SPACER);
+      let w = g != null ? '게이트 위' : sp != null ? 'spacer 위' : 'S/D 위';
+      if (g === D.SDB_GATE && st.step >= S.SDB) w = 'SDB 위';
+      else if (g != null && st.step >= S.POLYPULL && st.step < S.ILHK) w = '게이트 홈 위';
+      return `Y-cut · X = ${p} · ${st.step >= S.POLYPAT ? w : ''}`;
+    }
+    if (mode === 'P') return `평면 · Z = ${p}`;
+    return '';
+  }
+  // ── "왜?" 칸 ──
+  function toggleWhy() { st.why = !st.why; refresh(); }
+  function whyHTML(s) {
+    const w = s.why || {};
+    return `<div class="wt">${s.title} — 왜 하나</div>
+      <div class="wr"><b>목적</b><span>${w.aim || ''}</span></div>
+      <div class="wr"><b>이유</b><span>${w.reason || ''}</span></div>
+      <div class="wr"><b>잘못되면</b><span>${w.risk || ''}</span></div>`;
+  }
+
+  function refresh() {
+    const k = st.step, s = STEPS[k], mod = MODS[modIdx(s.module)];
+    $('why').innerHTML = whyHTML(s);
+    $('why').style.display = st.why ? 'block' : 'none';
+    $('bWhy').classList.toggle('on', !!st.why);
+    render3D();
+    // HUD
+    $('hudMod').textContent = `${mod.session}회차 · ${mod.name}`;
+    $('hudTtl').textContent = s.title;
+    $('hudCut').textContent = st.cut ? cutText(st.cut, st.pos[st.cut]) : '';
+    // 아래 막대
+    $('say').innerHTML = `<span class="kind">${s.kind}</span>${s.say}`;
+    $('count').textContent = `${k} / ${STEPS.length - 1}`;
+    $('bPrev').disabled = k === 0; $('bNext').disabled = k === STEPS.length - 1;
+    let dh = '', last = null;
+    STEPS.forEach((x, i) => {
+      if (last && last !== x.module) dh += '<i class="gap"></i>';
+      last = x.module;
+      dh += `<i data-k="${i}" class="${i === k ? 'cur' : i < k ? 'done' : ''}" title="${i}. ${x.title}"></i>`;
+    });
+    $('dots').innerHTML = dh;
+    // 탭
+    for (const b of $('tabs').querySelectorAll('button')) b.classList.toggle('on', b.dataset.m === s.module);
+    $('session').textContent = ({ 1: '1회차: 틀 만들기 (ZL~SD)', 2: '2회차: 비우고 채우고 끊기 (RPG~CT·SDB)', 3: '3회차: 연결하기 (MOL·BEOL)' })[mod.session] || '';
+    // 자르기
+    for (const b of $('cuts').querySelectorAll('button')) b.classList.toggle('on', b.dataset.c === st.cut);
+    const r = $('cutPos');
+    if (st.cut) { r.disabled = false; r.min = CUTR[st.cut][0]; r.max = CUTR[st.cut][1]; r.value = st.pos[st.cut]; }
+    else r.disabled = true;
+    $('cutTxt').textContent = st.cut ? cutText(st.cut, st.pos[st.cut]) : '자르기 선택 후 슬라이더로 위치 이동.';
+    // 불량
+    // 불량: 지금 스텝까지 생길 수 있는 것만, 분류별로
+    const avail = DEF.filter(d => k >= d.step), types = [...new Set(avail.map(d => d.type || '기타'))];
+    $('defs').innerHTML = avail.length ? types.map(t =>
+      `<div class="dt">${t}</div>` + avail.filter(d => (d.type || '기타') === t).map(d =>
+        `<label class="chk" title="${d.how}"><input type="checkbox" data-d="${d.id}" ${st.defects.has(d.id) ? 'checked' : ''}><span class="cd">${d.code || ''}</span>${d.name}<small class="el">${d.elec || ''}</small>${d.step === k ? ' <small class="nw">이번 스텝</small>' : ''}</label>`).join('')).join('')
+      : '<div class="hint" style="margin:0">이 스텝까지 해당 불량 없음.</div>';
+    // 물질 목록 (처음 생긴 순서)
+    const list = P.stateAt(k, st.defects), seen = new Map();
+    for (const b of list) if (!seen.has(b.mat) || b.from < seen.get(b.mat)) seen.set(b.mat, b.from);
+    for (const m of st.hidden) if (!seen.has(m)) seen.set(m, 99);
+    const newM = new Set(P.bornAt(k).filter(b => b.origin === k).map(b => b.mat));
+    $('mats').innerHTML = [...seen.entries()].sort((a, b) => a[1] - b[1]).map(([m]) =>
+      `<div class="m ${st.hidden.has(m) ? 'off' : ''}" data-m="${m}"><span class="sw" style="background:${M[m].color}"></span>${M[m].name}${newM.has(m) && k > 0 ? '<span class="new">이번 스텝</span>' : ''}</div>`).join('');
+    updateNotes();
+    if (st.detail) drawDetail();
+  }
+
+  // ── 이동 ──
+  const DIEL = ['ild0', 'ild1', 'imd'];
+  function setDiel(hide) {
+    $('oDiel').checked = hide;
+    for (const m of DIEL) { if (hide) st.hidden.add(m); else st.hidden.delete(m); }
+  }
+  function go(k) {
+    k = Math.max(0, Math.min(STEPS.length - 1, k));
+    if (k === st.step) return;
+    const fwd = k === st.step + 1;
+    st.step = k;
+    st.anim = fwd && $('oAnim').checked ? { t0: performance.now(), grow: growStyle(k) } : null;
+    refresh();
+  }
+
+  // ── 버튼·패널 연결 ──
+  $('tabs').innerHTML = MODS.map((m, i) => {
+    const has = STEPS.some(s => s.module === m.id);
+    const sep = i > 0 && MODS[i - 1].session !== m.session ? '<span class="sep"></span>' : '';
+    return `${sep}<button data-m="${m.id}" ${has ? `title="${m.session}회차"` : 'disabled title="준비 중"'}>${m.name}</button>`;
+  }).join('');
+  $('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]'); if (!b) return;
+    const k = STEPS.findIndex(s => s.module === b.dataset.m); if (k >= 0) go(k);
+  });
+  $('dots').addEventListener('click', e => { const i = e.target.closest('i[data-k]'); if (i) go(+i.dataset.k); });
+  $('bPrev').onclick = () => go(st.step - 1);
+  $('bNext').onclick = () => go(st.step + 1);
+  $('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) E.animateCam(CAMS[b.dataset.v]); });
+  $('bFit').onclick = () => E.animateCam(CAMS.iso);
+  $('cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setCut(b.dataset.c); });
+  function setCut(c) {
+    st.cut = c;
+    const view = { X: 'front', Y: 'side', P: 'top' }[c];
+    if (view) E.animateCam(CAMS[view]);
+    refresh();
+  }
+  $('cutPos').addEventListener('input', e => { st.pos[st.cut] = +e.target.value; refresh(); });
+  for (const id of ['oHl', 'oDim', 'oScribe']) $(id).addEventListener('change', refresh);
+  $('oDiel').addEventListener('change', e => { setDiel(e.target.checked); refresh(); });
+  $('defs').addEventListener('change', e => {
+    const id = e.target.dataset.d; if (!id) return;
+    if (e.target.checked) {
+      st.defects.add(id);
+      const d = DEF.find(x => x.id === id);
+      if (d && d.view) { st.cut = d.view.cut; st.pos[d.view.cut] = d.view.pos; E.animateCam(CAMS[d.view.cut === 'X' ? 'front' : 'side']); }
+    } else st.defects.delete(id);
+    refresh();
+  });
+  $('mats').addEventListener('click', e => {
+    const d = e.target.closest('[data-m]'); if (!d) return;
+    const m = d.dataset.m; if (st.hidden.has(m)) st.hidden.delete(m); else st.hidden.add(m);
+    $('oDiel').checked = DIEL.every(x => st.hidden.has(x));
+    refresh();
+  });
+  $('bDetail').onclick = () => openDetail(true);
+  $('bWhy').onclick = toggleWhy;
+  $('bNotes').onclick = openNotes;
+
+  // ── 1회차 빠르게 복습 (R) ──
+  let review = null;
+  function stopReview() { if (review) { clearInterval(review); review = null; $('bReview').classList.remove('on'); } }
+  function startReview() {
+    if (review) { stopReview(); return; }
+    // 지금 회차 바로 앞까지 빠르게 복습 (1회차면 1회차 전체)
+    const ses = MODS[modIdx(STEPS[st.step].module)].session;
+    const upto = Math.max(1, ses - 1);
+    let last = -1;
+    STEPS.forEach((s, i) => { if (MODS[modIdx(s.module)].session <= upto) last = i; });
+    st.anim = null; st.step = 0; refresh();
+    $('bReview').classList.add('on');
+    review = setInterval(() => { if (st.step >= last) { stopReview(); return; } go(st.step + 1); }, 1800);
+  }
+  $('bReview').onclick = startReview;
+
+  // ── 북마크 ──
+  const BMK = 'gaa_seminar_bookmarks';
+  const loadBM = () => { try { return JSON.parse(localStorage.getItem(BMK) || '{}'); } catch (e) { return {}; } };
+  const bms = loadBM();
+  function saveBM(n) {
+    bms[n] = { step: st.step, cam: JSON.parse(JSON.stringify(E.cam)), cut: st.cut, pos: Object.assign({}, st.pos), defects: [...st.defects] };
+    try { localStorage.setItem(BMK, JSON.stringify(bms)); } catch (e) { /* 저장 못 해도 이번 실행 동안은 유지 */ }
+    flash(`북마크 ${n} 저장`);
+  }
+  function loadBMk(n) {
+    const b = bms[n]; if (!b) { flash(`북마크 ${n} 없음`); return; }
+    st.step = b.step; st.cut = b.cut; st.pos = Object.assign({}, b.pos); st.defects = new Set(b.defects); st.anim = null;
+    E.animateCam(b.cam); refresh(); flash(`북마크 ${n}`);
+  }
+  function flash(t) {
+    const el = $('tip'); el.textContent = t; el.style.display = 'block'; el.style.left = '16px'; el.style.top = '96px';
+    clearTimeout(flash.h); flash.h = setTimeout(() => { el.style.display = 'none'; }, 1200);
+  }
+
+  // ── 키보드 ──
+  function onKey(e) {
+    if (e.target && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && e.target.type !== 'range') return;
+    const k = e.key;
+    if (k.toLowerCase() === 'r' && !e.ctrlKey) { startReview(); return; }
+    if (review && !['Shift', 'Control', 'Alt'].includes(k)) stopReview();
+    if (k === 'PageDown' || k === 'ArrowRight' || k === 'Enter') { go(st.step + 1); e.preventDefault(); return; }
+    if (k === 'PageUp' || k === 'ArrowLeft' || k === 'Backspace') { go(st.step - 1); e.preventDefault(); return; }
+    if (k === 'Home') { go(0); return; }
+    if (k === 'End') { go(STEPS.length - 1); return; }
+    if (k === ' ' || k === 'd' || k === 'D') { openDetail(!st.detail); e.preventDefault(); return; }
+    if (k === 'Escape') { if (st.detail) openDetail(false); else select(null); return; }
+    if (k === 'ArrowUp' || k === 'ArrowDown') {
+      const mode = st.detail ? 'X' : st.cut; if (!mode) return;
+      const d = (k === 'ArrowUp' ? 0.5 : -0.5) * (e.shiftKey ? 4 : 1);
+      st.pos[mode] = Math.max(CUTR[mode][0], Math.min(CUTR[mode][1], st.pos[mode] + d)); refresh(); e.preventDefault(); return;
+    }
+    if (st.detail && (k === ',' || k === '.' || k === '<' || k === '>')) {
+      const d = (k === '.' || k === '>' ? 0.5 : -0.5) * (e.shiftKey ? 4 : 1);
+      st.pos.Y = Math.max(CUTR.Y[0], Math.min(CUTR.Y[1], st.pos.Y + d)); refresh(); return;
+    }
+    const lk = k.toLowerCase();
+    if (lk === 'w') { toggleWhy(); return; }
+    if (lk === 'c') { const o = ['', 'X', 'Y', 'P']; setCut(o[(o.indexOf(st.cut) + 1) % 4]); return; }
+    if (lk === 'h') { $('mid').classList.toggle('nopanel'); return; }
+    if (lk === 'n') { openNotes(); return; }
+    if (k === '0') { E.animateCam(CAMS.iso); return; }
+    if (st.detail && lk === 'm') { $('dCmp').click(); return; }
+    if (st.detail && lk === 't') { $('dTem').click(); return; }
+    if (st.detail && lk === 'g') { $('dRuler').click(); return; }
+    const digit = e.code && e.code.startsWith('Digit') ? +e.code.slice(5) : NaN;
+    if (digit >= 1 && digit <= 9) { if (e.shiftKey) saveBM(digit); else loadBMk(digit); }
+  }
+  document.addEventListener('keydown', onKey);
+  // 버튼·체크박스를 누른 뒤 포커스를 풀어서, Space/Enter가 그 버튼을 또 누르지 않게
+  document.addEventListener('click', e => { const t = e.target.closest('button,input'); if (t) setTimeout(() => t.blur(), 0); });
+  document.addEventListener('change', e => { if (e.target.blur) setTimeout(() => e.target.blur(), 0); });
+
+  // ── 발표자 노트 (별도 창) ──
+  let notesWin = null;
+  function openNotes() {
+    if (notesWin && !notesWin.closed) { notesWin.focus(); return; }
+    notesWin = window.open('', 'gaa_notes', 'width=560,height=780');
+    if (!notesWin) { flash('팝업 차단됨. 주소창 오른쪽에서 팝업 허용 필요.'); return; }
+    notesWin.document.open();
+    notesWin.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>발표자 노트</title>
+<style>body{margin:0;padding:16px 20px;background:#111;color:#eee;font:17px/1.55 "Malgun Gothic",sans-serif}
+h1{font-size:24px;margin:2px 0 6px}.m{color:#ffd166;font-weight:700}.say{background:#222;border-radius:8px;padding:8px 12px;margin:8px 0}
+li{margin:5px 0}.sec{color:#9aa8b6;font-size:13px;margin-top:14px;font-weight:700}.next{color:#9aa8b6;margin-top:16px;border-top:1px solid #333;padding-top:8px}
+.d{font-size:15px}.t{font-size:13px;color:#777;margin-top:14px}</style></head><body><div id="c"></div>
+<div class="t">이 창에서도 PgDn/PgUp으로 넘김 가능.</div></body></html>`);
+    notesWin.document.close();
+    notesWin.document.addEventListener('keydown', onKey);
+    updateNotes();
+  }
+  function updateNotes() {
+    if (!notesWin || notesWin.closed) return;
+    const k = st.step, s = STEPS[k], nx = STEPS[k + 1];
+    const defs = DEF.filter(d => d.step === k);  // 이 스텝에서 처음 생길 수 있는 불량
+    notesWin.document.getElementById('c').innerHTML =
+      `<div class="m">${MODS[modIdx(s.module)].session}회차 · ${s.module} · 스텝 ${k} / ${STEPS.length - 1}</div>
+       <h1>${s.title}</h1><div class="say">${s.say}</div>
+       <div class="sec">왜 하나</div>
+       <div>· 목적: ${s.why ? s.why.aim : ''}<br>· 이유: ${s.why ? s.why.reason : ''}<br>· 잘못되면: ${s.why ? s.why.risk : ''}</div>
+       ${s.notes.length ? `<div class="sec">메모</div><ul>${s.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}
+       <div class="sec">TEM으로 보면</div><div>${s.tem}</div>
+       ${defs.length ? `<div class="sec">이 스텝 불량 (오른쪽 "불량 보기")</div>${defs.map(d => `<div class="d">· <b>${d.code || ''} ${d.name}</b> [${d.group || d.type}·${d.elec || ''}]: ${d.how}</div>`).join('')}` : ''}
+       ${nx ? `<div class="next">다음 ▶ ${nx.title}</div>` : '<div class="next">마지막 스텝.</div>'}`;
+  }
+
+  // ══════════════ 상세 보기 (2D 단면) ══════════════
+  const TEMN = ['색상', 'TEM (HAADF)', 'TEM (BF)'];
+  const ZTOP = Math.max(...P.boxes.map(b => b.z1));
+  class Sec {
+    constructor(el, mode) {
+      this.el = el; this.cv = el.querySelector('canvas'); this.lab = el.querySelector('.lab'); this.mode = mode;
+      this.view = null; this.mark = null; this.rulerL = null;
+      this._events();
+    }
+    dom() {   // (h 범위, v 범위)
+      const sc = $('oScribe').checked;
+      const zr = [-14, Math.min(D.Z[1], ZTOP + 3)];   // sub-fin 아래부터 이번 회차 최고 높이까지 (휠로 더 볼 수 있음)
+      return this.mode === 'X' ? [[D.X[0], sc ? D.SCRIBE_X[1] : D.X[1]], zr] : [D.Y, zr];
+    }
+    fit() {
+      const r = this.cv.getBoundingClientRect(), [H, Vv] = this.dom(), pad = 34;
+      const s = Math.min((r.width - 2 * pad) / (H[1] - H[0]), (r.height - 2 * pad - 20) / (Vv[1] - Vv[0]));
+      this.view = { s, cx: (H[0] + H[1]) / 2, cy: (Vv[0] + Vv[1]) / 2 };
+    }
+    toS(h, v) { const r = this.cv.getBoundingClientRect(), w = this.view; return [r.width / 2 + (h - w.cx) * w.s, r.height / 2 + 10 - (v - w.cy) * w.s]; }
+    toW(x, y) { const r = this.cv.getBoundingClientRect(), w = this.view; return [(x - r.width / 2) / w.s + w.cx, -(y - r.height / 2 - 10) / w.s + w.cy]; }
+    pos() { return this.mode === 'X' ? st.pos.X : st.pos.Y; }
+    other() { return this.mode === 'X' ? { val: st.pos.Y, key: 'Y', col: '#4dabf7' } : { val: st.pos.X, key: 'X', col: '#ff6b6b' }; }
+    rects(k) { return P.section(visibleList(k), this.mode, this.pos()); }
+    draw() {
+      const cv = this.cv, r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+      if (!this.view) this.fit();
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const k = st.step, rects = this.rects(k), tem = st.tem;
+      this.cur = rects;
+      g.fillStyle = tem ? (tem === 1 ? '#050505' : '#f4f4f4') : '#0b0e11'; g.fillRect(0, 0, r.width, r.height);
+      if (tem) g.filter = 'blur(0.7px)';
+      for (const q of rects) {
+        const [x0, y0] = this.toS(q.h0, q.v1), [x1, y1] = this.toS(q.h1, q.v0);
+        const m = M[q.mat], a = opOf(q.mat);
+        if (tem) {
+          let v = tem === 1 ? m.haadf : 1 - m.haadf * 0.85; v = Math.max(0, Math.min(1, v));
+          if (a < 0.5 && tem === 1) v = Math.max(v, 0.12);
+          g.fillStyle = `rgb(${v * 255 | 0},${v * 255 | 0},${v * 255 | 0})`;
+        } else g.fillStyle = css(hex(m.color), a < 0.5 ? 0.5 : 1);
+        g.fillRect(x0, y0, x1 - x0, y1 - y0);
+      }
+      g.filter = 'none';
+      if (tem) this._noise(g, dpr);
+      else {
+        g.lineWidth = 1;
+        for (const q of rects) {
+          if (opOf(q.mat) < 0.5) continue;
+          const [x0, y0] = this.toS(q.h0, q.v1), [x1, y1] = this.toS(q.h1, q.v0);
+          g.strokeStyle = 'rgba(0,0,0,0.45)'; g.strokeRect(x0 + 0.5, y0 + 0.5, x1 - x0 - 1, y1 - y0 - 1);
+        }
+        this._labels(g, rects);
+      }
+      // 이번 스텝 비교
+      if (st.cmp && k > 0) {
+        g.setLineDash([]); g.lineWidth = 2.5; g.strokeStyle = '#ffd166';
+        for (const q of rects) if (q.box.origin === k && !q.box.defect) { const [x0, y0] = this.toS(q.h0, q.v1), [x1, y1] = this.toS(q.h1, q.v0); g.strokeRect(x0, y0, x1 - x0, y1 - y0); }
+        const gone = P.section(P.goneAt(k).filter(b => !st.hidden.has(b.mat)), this.mode, this.pos());
+        g.setLineDash([6, 4]); g.strokeStyle = '#ff6b6b'; g.lineWidth = 2;
+        for (const q of gone) { const [x0, y0] = this.toS(q.h0, q.v1), [x1, y1] = this.toS(q.h1, q.v0); g.strokeRect(x0, y0, x1 - x0, y1 - y0); }
+        g.setLineDash([]);
+        g.font = '13px sans-serif'; g.fillStyle = '#ffd166'; g.fillText('노랑 = 이번 스텝에 생김', 12, r.height - 30);
+        g.fillStyle = '#ff6b6b'; g.fillText('빨강 점선 = 이번 스텝에 없어짐', 12, r.height - 12);
+      }
+      // 다른 단면 위치
+      const o = this.other();
+      {
+        const [lx] = this.toS(o.val, 0);
+        g.strokeStyle = o.col; g.lineWidth = 1.5; g.setLineDash([7, 5]);
+        g.beginPath(); g.moveTo(lx, 26); g.lineTo(lx, r.height); g.stroke(); g.setLineDash([]);
+        g.fillStyle = o.col; g.font = '12px sans-serif';
+        g.fillText(this.mode === 'X' ? 'Y-cut 위치' : 'X-cut 위치', lx + 4, 40);
+      }
+      // 클릭 표시
+      if (this.mark) {
+        const [mx, my] = this.toS(this.mark[0], this.mark[1]);
+        g.strokeStyle = '#fff'; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(mx - 9, my); g.lineTo(mx + 9, my); g.moveTo(mx, my - 9); g.lineTo(mx, my + 9); g.stroke();
+      }
+      // 자
+      if (this.rulerL) {
+        const [a, b] = this.rulerL, [ax, ay] = this.toS(a[0], a[1]), [bx, by] = this.toS(b[0], b[1]);
+        g.strokeStyle = '#ffd166'; g.lineWidth = 2; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        g.font = 'bold 14px sans-serif'; g.fillStyle = '#ffd166';
+        g.fillText(`${L.toFixed(1)} (모식도 단위)`, (ax + bx) / 2 + 8, (ay + by) / 2 - 8);
+      }
+      // 스케일바
+      const [s0] = this.toS(0, 0), [s1] = this.toS(10, 0), bw = s1 - s0;
+      g.fillStyle = tem === 2 ? '#000' : '#fff'; g.fillRect(r.width - 20 - bw, r.height - 22, bw, 4);
+      g.font = '12px sans-serif'; g.fillText('10', r.width - 20 - bw / 2 - 6, r.height - 28);
+      const ax = this.mode === 'X' ? '가로 = X (채널 방향), 세로 = Z' : '가로 = Y (게이트 방향), 세로 = Z';
+      g.fillStyle = tem === 2 ? '#333' : '#9aa8b6'; g.fillText(ax, r.width - 260, 18);
+      this.lab.textContent = this.mode === 'X' ? cutText('X', st.pos.X) : cutText('Y', st.pos.Y);
+    }
+    _labels(g, rects) {
+      // 같은 물질 중 화면에서 가장 큰 사각형 하나에만 이름
+      const best = new Map();
+      for (const q of rects) {
+        const w = (q.h1 - q.h0) * this.view.s, h = (q.v1 - q.v0) * this.view.s;
+        if (w < 46 || h < 15 || opOf(q.mat) < 0.5) continue;
+        const a = w * h; if (!best.has(q.mat) || best.get(q.mat).a < a) best.set(q.mat, { q, a });
+      }
+      g.font = '12px "Malgun Gothic",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const { q } of best.values()) {
+        const [x, y] = this.toS((q.h0 + q.h1) / 2, (q.v0 + q.v1) / 2);
+        const name = M[q.mat].name.replace(/\s*\(.*\)/, '');
+        const w = (q.h1 - q.h0) * this.view.s;
+        if (g.measureText(name).width > w - 6) continue;
+        g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillText(name, x + 1, y + 1);
+        g.fillStyle = '#fff'; g.fillText(name, x, y);
+      }
+      g.textAlign = 'start'; g.textBaseline = 'alphabetic';
+    }
+    _noise(g, dpr) {
+      const W = this.cv.width, H = this.cv.height, im = g.getImageData(0, 0, W, H), d = im.data;
+      for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 34; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+      g.putImageData(im, 0, 0);
+    }
+    _events() {
+      const cv = this.cv; let drag = null;
+      cv.addEventListener('wheel', e => {
+        e.preventDefault(); if (!this.view) return;
+        const r = cv.getBoundingClientRect(), [wx, wy] = this.toW(e.clientX - r.left, e.clientY - r.top);
+        const f = Math.exp(-e.deltaY * 0.0015); this.view.s = Math.max(1, Math.min(400, this.view.s * f));
+        const [nx, ny] = this.toW(e.clientX - r.left, e.clientY - r.top);
+        this.view.cx += wx - nx; this.view.cy += wy - ny; this.draw();
+      }, { passive: false });
+      cv.addEventListener('pointerdown', e => {
+        const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, w = this.toW(x, y);
+        cv.setPointerCapture(e.pointerId);
+        const [lx] = this.toS(this.other().val, 0);
+        if (st.ruler) drag = { t: 'ruler', a: w };
+        else if (Math.abs(lx - x) < 7) drag = { t: 'line' };
+        else drag = { t: 'pan', x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
+      });
+      cv.addEventListener('pointermove', e => {
+        const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        if (!drag) { this._hover(x, y, e); return; }
+        const w = this.toW(x, y);
+        if (drag.t === 'ruler') { this.rulerL = [drag.a, w]; this.draw(); }
+        else if (drag.t === 'line') {
+          const o = this.other(), R = CUTR[o.key], v = Math.round(w[0] * 2) / 2;
+          st.pos[o.key] = Math.max(R[0], Math.min(R[1], v)); refresh();
+        } else {
+          this.view.cx -= (e.clientX - drag.x) / this.view.s; this.view.cy += (e.clientY - drag.y) / this.view.s;
+          drag.x = e.clientX; drag.y = e.clientY; this.draw();
+        }
+      });
+      cv.addEventListener('pointerup', e => {
+        if (drag && drag.t === 'pan' && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) {
+          const r = cv.getBoundingClientRect(); this.clickAt(this.toW(e.clientX - r.left, e.clientY - r.top));
+        }
+        drag = null;
+      });
+      cv.addEventListener('dblclick', () => { this.fit(); this.draw(); });
+      cv.addEventListener('pointerleave', () => { dtip.style.display = 'none'; });
+    }
+    _hover(x, y, e) {
+      if (!this.cur) return;
+      const w = this.toW(x, y), q = P.pickRect(this.cur, w[0], w[1]);
+      if (!q) { dtip.style.display = 'none'; return; }
+      dtip.textContent = M[q.mat].name; dtip.style.display = 'block';
+      dtip.style.left = (e.clientX + 14) + 'px'; dtip.style.top = (e.clientY + 10) + 'px';
+    }
+    clickAt(w) {
+      for (const s of secs) s.mark = null;
+      this.mark = w;
+      const q = P.pickRect(this.cur, w[0], w[1]);
+      const colV = P.column(this.cur, w[0], 'v'), colH = P.column(this.cur, w[1], 'h');
+      const hName = this.mode === 'X' ? 'X' : 'Y';
+      const row = (s, ax) => `<tr><td><span class="sw" style="background:${M[s.mat].color}"></span>${M[s.mat].name}</td><td>${ax} ${s.a}~${s.b}</td><td>${s.from != null && s.from < 1e8 ? '스텝 ' + s.from : ''}</td></tr>`;
+      $('dinfo').innerHTML = (q ? matInfoHTML(q.mat, q.box) : '<b>빈 곳</b>') +
+        `<div style="margin-top:10px;color:var(--sub)">이 자리 세로로 (아래 → 위)</div><table>${colV.map(s => row(s, 'Z')).join('')}</table>` +
+        `<div style="margin-top:10px;color:var(--sub)">이 높이 가로로 (${this.mode === 'X' ? '왼 → 오' : '앞(-Y) → 뒤(+Y)'})</div><table>${colH.map(s => row(s, hName)).join('')}</table>`;
+      for (const s of secs) s.draw();
+    }
+  }
+  const dtip = document.createElement('div');
+  dtip.style.cssText = 'position:fixed;pointer-events:none;background:#000c;color:#fff;padding:3px 8px;border-radius:5px;font-size:13px;display:none;z-index:30';
+  document.body.appendChild(dtip);
+  const secs = [new Sec($('secX'), 'X'), new Sec($('secY'), 'Y')];
+
+  // 미니 레이아웃 (위에서 본 그림 + 자르는 선)
+  const mini = $('mini').querySelector('canvas');
+  function drawMini() {
+    const r = mini.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    mini.width = Math.round(r.width * dpr); mini.height = Math.round(r.height * dpr);
+    const g = mini.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pad = 18, s = Math.min((r.width - 2 * pad) / (D.X[1] - D.X[0]), (r.height - 2 * pad - 14) / (D.Y[1] - D.Y[0]));
+    const T = (x, y) => [r.width / 2 + x * s, r.height / 2 + 7 - y * s];
+    mini._T = T; mini._s = s;
+    g.fillStyle = '#0b0e11'; g.fillRect(0, 0, r.width, r.height);
+    g.fillStyle = '#9aa8b6'; g.font = '12px sans-serif'; g.fillText('레이아웃 (위에서) · 선을 끌어서 위치 이동', 8, 14);
+    const [a0, b0] = T(D.X[0], D.Y[1]), [a1, b1] = T(D.X[1], D.Y[0]);
+    g.strokeStyle = '#3a4652'; g.strokeRect(a0, b0, a1 - a0, b1 - b0);
+    const k = st.step;
+    for (const s2 of D.STRIPES) for (const [p0, q0] of (k >= S.FIN && s2.segs) ? s2.segs : [[D.X[0], D.X[1]]]) {
+      const [x0, y0] = T(p0, s2.y1), [x1, y1] = T(q0, s2.y0);
+      g.fillStyle = k >= S.FIN ? 'rgba(199,211,224,0.55)' : 'rgba(199,211,224,0.18)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+    if (k >= S.POLYPAT) for (const c of D.GATES) {
+      const [x0, y0] = T(c - D.GATE_HALF, D.GATE_Y[1]), [x1, y1] = T(c + D.GATE_HALF, D.GATE_Y[0]);
+      g.fillStyle = 'rgba(212,163,115,0.75)'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    }
+    const [, yy] = T(0, st.pos.X), [xx] = T(st.pos.Y, 0);
+    g.lineWidth = 2.5;
+    g.strokeStyle = '#ff6b6b'; g.beginPath(); g.moveTo(a0, yy); g.lineTo(a1, yy); g.stroke();
+    g.strokeStyle = '#4dabf7'; g.beginPath(); g.moveTo(xx, b0); g.lineTo(xx, b1); g.stroke();
+    g.fillStyle = '#ff6b6b'; g.fillText('X-cut', a1 - 34, yy - 4);
+    g.fillStyle = '#4dabf7'; g.fillText('Y-cut', xx + 4, b1 - 4);
+  }
+  (function miniEvents() {
+    let drag = null;
+    mini.addEventListener('pointerdown', e => {
+      const r = mini.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, T = mini._T;
+      const [, yy] = T(0, st.pos.X), [xx] = T(st.pos.Y, 0);
+      drag = Math.abs(y - yy) < Math.abs(x - xx) ? 'X' : 'Y';
+      mini.setPointerCapture(e.pointerId); move(e);
+    });
+    const move = e => {
+      if (!drag) return;
+      const r = mini.getBoundingClientRect(), s = mini._s;
+      const wx = (e.clientX - r.left - r.width / 2) / s, wy = -(e.clientY - r.top - r.height / 2 - 7) / s;
+      const v = Math.round((drag === 'X' ? wy : wx) * 2) / 2;
+      st.pos[drag] = Math.max(CUTR[drag][0], Math.min(CUTR[drag][1], v)); refresh();
+    };
+    mini.addEventListener('pointermove', move);
+    mini.addEventListener('pointerup', () => { drag = null; });
+  })();
+
+  function drawDetail() {
+    $('dTitle').textContent = `상세 보기 · 스텝 ${st.step} 「${STEPS[st.step].title}」`;
+    $('dCmp').classList.toggle('on', st.cmp);
+    $('dTem').textContent = '보기: ' + TEMN[st.tem] + ' (T)'; $('dTem').classList.toggle('on', st.tem > 0);
+    $('dRuler').classList.toggle('on', st.ruler);
+    $('dPrev').disabled = st.step === 0; $('dNext').disabled = st.step === STEPS.length - 1;
+    for (const s of secs) s.draw();
+    drawMini();
+  }
+  function openDetail(on) {
+    st.detail = on;
+    $('detail').classList.toggle('show', on);
+    if (on) {
+      if (st.cut === 'X' || st.cut === 'Y') { /* 3D에서 쓰던 위치 그대로 */ }
+      requestAnimationFrame(() => { for (const s of secs) { s.fit(); } drawDetail(); });
+    } else dtip.style.display = 'none';
+  }
+  $('dClose').onclick = () => openDetail(false);
+  $('dCmp').onclick = () => { st.cmp = !st.cmp; drawDetail(); };
+  $('dTem').onclick = () => { st.tem = (st.tem + 1) % 3; drawDetail(); };
+  $('dRuler').onclick = () => { st.ruler = !st.ruler; if (!st.ruler) for (const s of secs) s.rulerL = null; drawDetail(); };
+  $('dReset').onclick = () => { for (const s of secs) { s.fit(); s.rulerL = null; s.mark = null; } drawDetail(); };
+  $('dPrev').onclick = () => go(st.step - 1);
+  $('dNext').onclick = () => go(st.step + 1);
+  window.addEventListener('resize', () => { if (st.detail) { for (const s of secs) s.fit(); drawDetail(); } });
+  $('dinfo').innerHTML = '단면 클릭 시 그 자리 물질과 세로·가로로 쌓인 순서 표시.<br><br>휠: 확대 · 드래그: 이동 · 더블클릭: 전체<br>점선(다른 단면 위치)도 드래그 가능.<br>↑↓: X-cut 위치 · &lt; &gt;: Y-cut 위치';
+
+  // 시작
+  E.cam = JSON.parse(JSON.stringify(CAMS.iso));
+  refresh();
+  // 테스트·자동화용
+  window.GAA = { st, go, refresh, setCut, openDetail, E, CAMS, toggleWhy, select, secs, pick3D, startReview, stopReview };
+})();
+
+</script></body>
+</html>
